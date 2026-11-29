@@ -1,2 +1,6 @@
 .check.js
 .test_logic.py
+.render_check.py
+.fetch_libs.py
+.fetch_libs2.py
+shots/
