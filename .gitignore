@@ -4,3 +4,5 @@
 .fetch_libs.py
 .fetch_libs2.py
 shots/
+.test_daychips.py
+.test_*.py
