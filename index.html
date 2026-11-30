@@ -806,6 +806,7 @@ el("modes").addEventListener("click", function(e){
 
 /* 좌우로 넘치는 경우(좁은 창·모바일) 마우스 휠 세로 스크롤을 가로 이동으로 바꾼다 */
 el("days").addEventListener("wheel", function(e){
+  if(e.ctrlKey) return;                       /* 브라우저 확대·축소는 건드리지 않는다 */
   if(this.scrollWidth <= this.clientWidth + 1) return;
   if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
   var before = this.scrollLeft;
