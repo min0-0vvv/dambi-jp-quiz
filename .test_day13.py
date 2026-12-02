@@ -79,10 +79,10 @@ def judge_in(mode, item_jp, answers, day="13"):
 # --- 구조 검사 ---
 chk('Day 13 칩 존재', 'data-day="13"' in markup and '>13일차<' in markup)
 chk('헤더 문구 1~15일차', '1~15일차' in markup)
-chk('헤더 총 개수 표기 115', '>115<' in markup)
+chk('헤더 총 개수 표기 128', '>128<' in markup)
 chk('푸터 1~15일차', '1~15일차 수업에서' in markup)
-chk('전체 단어 115개', get('return T.ITEMS.length') == 115, get('return T.ITEMS.length'))
-chk('totalWords DOM에 115', str(get('return T.els.totalWords.textContent')) == '115', get('return T.els.totalWords.textContent'))
+chk('전체 단어 128개', get('return T.ITEMS.length') == 128, get('return T.ITEMS.length'))
+chk('totalWords DOM에 128', str(get('return T.els.totalWords.textContent')) == '128', get('return T.els.totalWords.textContent'))
 
 days = get('return JSON.stringify(T.ITEMS.reduce(function(a,x){a[x.day]=(a[x.day]||0)+1;return a;},{}))')
 print('   일차별 개수:', days)
@@ -125,8 +125,8 @@ kj_cases = {
     'でんわ': ['でんわ', '덴와'],
     'まど': ['まど', '마도'],
     'からだ': ['からだ', '카라다'],
-    'どこですか': ['どこですか', 'どこ', '도코데스카', '도코'],
-    'だれですか': ['だれですか', 'だれ', '다레데스카', '다레'],
+    'どこですか': ['どこですか', '도코데스카'],
+    'だれですか': ['だれですか', '다레데스카'],
 }
 for jp, ans in kj_cases.items():
     r = judge_in('kj-type', jp, ans)
@@ -142,6 +142,11 @@ chk('どこですか ← 누구세요 오답', judge_in('jk-type', 'どこです
 chk('だれですか ← 어디예요 오답', judge_in('jk-type', 'だれですか', ['어디예요'])[0][1] is False)
 chk('でんわ ← ともだち 오답(kj)', judge_in('kj-type', 'でんわ', ['ともだち'])[0][1] is False)
 chk('どこですか ← だれですか 오답(kj)', judge_in('kj-type', 'どこですか', ['だれですか'])[0][1] is False)
+# 2026-12-02: 15일차에 どこ/だれ가 단어로 들어와 짧은 꼬리는 13일차 문장형에서 오답
+chk('どこですか ← どこ 오답(kj, 분리)', judge_in('kj-type', 'どこですか', ['どこ'])[0][1] is False)
+chk('どこですか ← 도코 오답(kj, 분리)', judge_in('kj-type', 'どこですか', ['도코'])[0][1] is False)
+chk('だれですか ← だれ 오답(kj, 분리)', judge_in('kj-type', 'だれですか', ['だれ'])[0][1] is False)
+chk('だれですか ← 다레 오답(kj, 분리)', judge_in('kj-type', 'だれですか', ['다레'])[0][1] is False)
 chk('まど ← 덴와 오답(kj)', judge_in('kj-type', 'まど', ['덴와'])[0][1] is False)
 
 # --- 기존 회귀 ---
@@ -162,7 +167,7 @@ chk('ゆき ← 친구 오답', judge_in('jk-type', 'ゆき', ['친구'], day="a
 
 # --- 전체 풀 ---
 ctx.eval('__T.S.day = "all"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')
-chk('전체 풀 115문제', get('return T.S.queue.length') == 115, get('return T.S.queue.length'))
+chk('전체 풀 128문제', get('return T.S.queue.length') == 128, get('return T.S.queue.length'))
 
 # --- 렌더 확인 ---
 ctx.eval('__T.S.day = "13"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')
