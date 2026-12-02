@@ -84,10 +84,10 @@ def judge_in(mode, item_jp, answers, day="12"):
 # --- 구조 검사 ---
 chk('Day 12 칩 존재', 'data-day="12"' in markup and '>12일차<' in markup)
 chk('헤더 문구 1~15일차', '1~15일차' in markup)
-chk('헤더 총 개수 표기 112', '>112<' in markup)
+chk('헤더 총 개수 표기 114', '>114<' in markup)
 chk('푸터 1~15일차', '1~15일차 수업에서' in markup)
-chk('전체 단어 112개', get('return T.ITEMS.length') == 112, get('return T.ITEMS.length'))
-chk('totalWords DOM에 112', str(get('return T.els.totalWords.textContent')) == '112', get('return T.els.totalWords.textContent'))
+chk('전체 단어 114개', get('return T.ITEMS.length') == 114, get('return T.ITEMS.length'))
+chk('totalWords DOM에 114', str(get('return T.els.totalWords.textContent')) == '114', get('return T.els.totalWords.textContent'))
 
 days = get('return JSON.stringify(T.ITEMS.reduce(function(a,x){a[x.day]=(a[x.day]||0)+1;return a;},{}))')
 print('   일차별 개수:', days)
@@ -164,7 +164,7 @@ chk('동음이의 허용(눈: め) 회귀', all(v is True for _, v in r), r)
 
 # --- 전체 풀 라운드가 90문제인지 ---
 ctx.eval('__T.S.day = "all"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')
-chk('전체 풀 112문제', get('return T.S.queue.length') == 112, get('return T.S.queue.length'))
+chk('전체 풀 114문제', get('return T.S.queue.length') == 114, get('return T.S.queue.length'))
 
 # --- 렌더 확인 ---
 ctx.eval('__T.S.day = "12"; __T.S.mode = "jk-speak"; __T.startRound(false);')

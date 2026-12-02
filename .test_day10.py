@@ -80,7 +80,7 @@ def judge_in(mode, item_jp, answers, should=True):
 # --- 구조 검사 ---
 chk('Day 10 칩 존재', 'data-day="10"' in html and '>10일차<' in html)
 chk('헤더 문구 1~15일차', '1~15일차' in html)
-chk('전체 단어 112개', get('return T.ITEMS.length') == 112, get('return T.ITEMS.length'))
+chk('전체 단어 114개', get('return T.ITEMS.length') == 114, get('return T.ITEMS.length'))
 
 days = get('return JSON.stringify(T.ITEMS.reduce(function(a,x){a[x.day]=(a[x.day]||0)+1;return a;},{}))')
 print('   일차별 개수:', days)
