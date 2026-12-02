@@ -83,17 +83,17 @@ def judge_in(mode, item_jp, answers, day="12"):
 
 # --- 구조 검사 ---
 chk('Day 12 칩 존재', 'data-day="12"' in markup and '>12일차<' in markup)
-chk('헤더 문구 1~12일차', '1~12일차' in markup)
-chk('헤더 총 개수 표기 90', '>90<' in markup)
-chk('푸터 1~12일차', '1~12일차 수업에서' in markup)
-chk('전체 단어 90개', get('return T.ITEMS.length') == 90, get('return T.ITEMS.length'))
-chk('totalWords DOM에 90', get('return T.els.totalWords.textContent') == '90' or str(get('return T.els.totalWords.textContent')) == '90', get('return T.els.totalWords.textContent'))
+chk('헤더 문구 1~15일차', '1~15일차' in markup)
+chk('헤더 총 개수 표기 110', '>110<' in markup)
+chk('푸터 1~15일차', '1~15일차 수업에서' in markup)
+chk('전체 단어 110개', get('return T.ITEMS.length') == 110, get('return T.ITEMS.length'))
+chk('totalWords DOM에 110', str(get('return T.els.totalWords.textContent')) == '110', get('return T.els.totalWords.textContent'))
 
 days = get('return JSON.stringify(T.ITEMS.reduce(function(a,x){a[x.day]=(a[x.day]||0)+1;return a;},{}))')
 print('   일차별 개수:', days)
 d = json.loads(days)
 chk('12일차 6개', d.get('12') == 6, d.get('12'))
-chk('1~11일차 개수 그대로(84)', sum(v for k, v in d.items() if k != '12') == 84, sum(v for k, v in d.items() if k != '12'))
+chk('1~11일차 개수 그대로(84)', sum(v for k, v in d.items() if k not in ('12','13','14','15')) == 84, sum(v for k, v in d.items() if k not in ('12','13','14','15')))
 
 dups = get('return JSON.stringify((function(){var s={},o=[];T.ITEMS.forEach(function(x){if(s[x.jp])o.push(x.jp);s[x.jp]=1});return o})())')
 chk('중복 일본어 없음', json.loads(dups) == [], dups)
@@ -164,7 +164,7 @@ chk('동음이의 허용(눈: め) 회귀', all(v is True for _, v in r), r)
 
 # --- 전체 풀 라운드가 90문제인지 ---
 ctx.eval('__T.S.day = "all"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')
-chk('전체 풀 90문제', get('return T.S.queue.length') == 90, get('return T.S.queue.length'))
+chk('전체 풀 110문제', get('return T.S.queue.length') == 110, get('return T.S.queue.length'))
 
 # --- 렌더 확인 ---
 ctx.eval('__T.S.day = "12"; __T.S.mode = "jk-speak"; __T.startRound(false);')

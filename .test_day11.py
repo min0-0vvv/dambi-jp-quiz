@@ -93,14 +93,14 @@ def judge_in_all(mode, item_jp, answers):
     return out
 # --- 구조 검사 ---
 chk('Day 11 칩 존재', 'data-day="11"' in html and '>11일차<' in html)
-chk('헤더 문구 1~11일차', '1~11일차' in html)
-chk('전체 단어 84개', get('return T.ITEMS.length') == 84, get('return T.ITEMS.length'))
+chk('헤더 문구 1~15일차', '1~15일차' in html)
+chk('전체 단어 110개', get('return T.ITEMS.length') == 110, get('return T.ITEMS.length'))
 
 days = get('return JSON.stringify(T.ITEMS.reduce(function(a,x){a[x.day]=(a[x.day]||0)+1;return a;},{}))')
 print('   일차별 개수:', days)
 d = json.loads(days)
 chk('11일차 6개', d.get('11') == 6, d.get('11'))
-chk('1~10일차 개수 그대로(78)', sum(v for k, v in d.items() if k != '11') == 78)
+chk('1~10일차 개수 그대로(78)', sum(v for k, v in d.items() if k not in ('11','12','13','14','15')) == 78, sum(v for k, v in d.items() if k not in ('11','12','13','14','15')))
 
 dups = get('return JSON.stringify((function(){var s={},o=[];T.ITEMS.forEach(function(x){if(s[x.jp])o.push(x.jp);s[x.jp]=1});return o})())')
 chk('중복 일본어 없음', json.loads(dups) == [], dups)
@@ -159,7 +159,7 @@ for jp, ans in old_jk.items():
 
 # --- 전체 풀 라운드가 84문제인지 ---
 ctx.eval('__T.S.day = "all"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')
-chk('전체 풀 84문제', get('return T.S.queue.length') == 84, get('return T.S.queue.length'))
+chk('전체 풀 110문제', get('return T.S.queue.length') == 110, get('return T.S.queue.length'))
 
 # --- 말하기 모드 렌더 확인 ---
 ctx.eval('__T.S.day = "11"; __T.S.mode = "jk-speak"; __T.S.phase="reveal"; __T.startRound(false);')
