@@ -158,9 +158,14 @@ old_jk = {'わたし': ['나', '저'], 'ほんとう': ['진짜', '정말'], '�
 for jp, ans in old_jk.items():
     r = judge_in('jk-type', jp, ans, day="all")
     chk('회귀 jk-type %s' % jp, all(v is True for _, v in r), r)
-# 동음이의 허용(같은 뜻 단어) 회귀: 눈 → ゆき/め
-r = judge_in('kj-type', 'ゆき', ['め'], day="all")
-chk('동음이의 허용(눈: め) 회귀', all(v is True for _, v in r), r)
+# 동음이의 분리(2026-12-02): 표시 뜻에 괄호를 붙여 め/ゆき, ふね/おなか 를 구분
+chk('눈 (신체) ← め 인정(kj)', judge_in('kj-type', 'め', ['め'], day="all")[0][1] is True)
+chk('눈 (신체) ← 메 인정(kj)', judge_in('kj-type', 'め', ['메'], day="all")[0][1] is True)
+chk('눈 (신체) ← ゆき 오답(kj, 분리)', judge_in('kj-type', 'め', ['ゆき'], day="all")[0][1] is False)
+chk('눈 (날씨) ← ゆき 인정(kj)', judge_in('kj-type', 'ゆき', ['ゆき'], day="all")[0][1] is True)
+chk('눈 (날씨) ← め 오답(kj, 분리)', judge_in('kj-type', 'ゆき', ['め'], day="all")[0][1] is False)
+chk('め ← 눈 인정(jk)', judge_in('jk-type', 'め', ['눈'], day="all")[0][1] is True)
+chk('ゆき ← 눈 인정(jk)', judge_in('jk-type', 'ゆき', ['눈'], day="all")[0][1] is True)
 
 # --- 전체 풀 라운드가 90문제인지 ---
 ctx.eval('__T.S.day = "all"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')

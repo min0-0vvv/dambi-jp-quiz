@@ -153,8 +153,10 @@ old_jk = {'わたし': ['나', '저'], 'ほんとう': ['진짜', '정말'], '�
 for jp, ans in old_jk.items():
     r = judge_in('jk-type', jp, ans, day="all")
     chk('회귀 jk-type %s' % jp, all(v is True for _, v in r), r)
-# 동음이의 허용 회귀: 눈 → ゆき/め
-chk('동음이의 허용(눈: め) 회귀', judge_in('kj-type', 'ゆき', ['め'], day="all")[0][1] is True)
+# 동음이의 분리(2026-12-02): 눈 (신체) め / 눈 (날씨) ゆき
+chk('눈 (날씨) ← め 오답(kj, 분리)', judge_in('kj-type', 'ゆき', ['め'], day="all")[0][1] is False)
+chk('눈 (신체) ← ゆき 오답(kj, 분리)', judge_in('kj-type', 'め', ['ゆき'], day="all")[0][1] is False)
+chk('ゆき ← 눈 인정(jk)', judge_in('jk-type', 'ゆき', ['눈'], day="all")[0][1] is True)
 # 기존 단어가 13일차 답을 오답으로 처리하는지 (오탐 방지)
 chk('ゆき ← 친구 오답', judge_in('jk-type', 'ゆき', ['친구'], day="all")[0][1] is False)
 
