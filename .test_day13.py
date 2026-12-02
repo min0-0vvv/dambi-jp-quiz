@@ -78,17 +78,17 @@ def judge_in(mode, item_jp, answers, day="13"):
 
 # --- 구조 검사 ---
 chk('Day 13 칩 존재', 'data-day="13"' in markup and '>13일차<' in markup)
-chk('헤더 문구 1~14일차', '1~14일차' in markup)
-chk('헤더 총 개수 표기 103', '>103<' in markup)
-chk('푸터 1~14일차', '1~14일차 수업에서' in markup)
-chk('전체 단어 103개', get('return T.ITEMS.length') == 103, get('return T.ITEMS.length'))
-chk('totalWords DOM에 103', str(get('return T.els.totalWords.textContent')) == '103', get('return T.els.totalWords.textContent'))
+chk('헤더 문구 1~15일차', '1~15일차' in markup)
+chk('헤더 총 개수 표기 110', '>110<' in markup)
+chk('푸터 1~15일차', '1~15일차 수업에서' in markup)
+chk('전체 단어 110개', get('return T.ITEMS.length') == 110, get('return T.ITEMS.length'))
+chk('totalWords DOM에 110', str(get('return T.els.totalWords.textContent')) == '110', get('return T.els.totalWords.textContent'))
 
 days = get('return JSON.stringify(T.ITEMS.reduce(function(a,x){a[x.day]=(a[x.day]||0)+1;return a;},{}))')
 print('   일차별 개수:', days)
 d = json.loads(days)
 chk('13일차 6개', d.get('13') == 6, d.get('13'))
-chk('1~12일차 개수 그대로(90)', sum(v for k, v in d.items() if k not in ('13','14')) == 90, sum(v for k, v in d.items() if k not in ('13','14')))
+chk('1~12일차 개수 그대로(90)', sum(v for k, v in d.items() if k not in ('13','14','15')) == 90, sum(v for k, v in d.items() if k not in ('13','14','15')))
 chk('13일차 항목', get('return JSON.stringify(T.ITEMS.filter(function(x){return x.day===13}).map(function(x){return x.jp+"="+x.meaning}))') != '')
 
 dups = get('return JSON.stringify((function(){var s={},o=[];T.ITEMS.forEach(function(x){if(s[x.jp])o.push(x.jp);s[x.jp]=1});return o})())')
@@ -160,7 +160,7 @@ chk('ゆき ← 친구 오답', judge_in('jk-type', 'ゆき', ['친구'], day="a
 
 # --- 전체 풀 ---
 ctx.eval('__T.S.day = "all"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')
-chk('전체 풀 103문제', get('return T.S.queue.length') == 103, get('return T.S.queue.length'))
+chk('전체 풀 110문제', get('return T.S.queue.length') == 110, get('return T.S.queue.length'))
 
 # --- 렌더 확인 ---
 ctx.eval('__T.S.day = "13"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')
