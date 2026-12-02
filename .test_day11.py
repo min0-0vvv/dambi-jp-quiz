@@ -94,7 +94,7 @@ def judge_in_all(mode, item_jp, answers):
 # --- 구조 검사 ---
 chk('Day 11 칩 존재', 'data-day="11"' in html and '>11일차<' in html)
 chk('헤더 문구 1~15일차', '1~15일차' in html)
-chk('전체 단어 110개', get('return T.ITEMS.length') == 110, get('return T.ITEMS.length'))
+chk('전체 단어 112개', get('return T.ITEMS.length') == 112, get('return T.ITEMS.length'))
 
 days = get('return JSON.stringify(T.ITEMS.reduce(function(a,x){a[x.day]=(a[x.day]||0)+1;return a;},{}))')
 print('   일차별 개수:', days)
@@ -159,7 +159,7 @@ for jp, ans in old_jk.items():
 
 # --- 전체 풀 라운드가 84문제인지 ---
 ctx.eval('__T.S.day = "all"; __T.S.mode = "jk-speak"; __T.S.shuffle = false; __T.startRound(false);')
-chk('전체 풀 110문제', get('return T.S.queue.length') == 110, get('return T.S.queue.length'))
+chk('전체 풀 112문제', get('return T.S.queue.length') == 112, get('return T.S.queue.length'))
 
 # --- 말하기 모드 렌더 확인 ---
 ctx.eval('__T.S.day = "11"; __T.S.mode = "jk-speak"; __T.S.phase="reveal"; __T.startRound(false);')
