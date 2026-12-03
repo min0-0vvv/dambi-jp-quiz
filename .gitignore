@@ -6,3 +6,4 @@
 shots/
 .test_daychips.py
 .test_*.py
+.verify_*.py
