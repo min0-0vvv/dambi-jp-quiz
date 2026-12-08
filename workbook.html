@@ -52,7 +52,7 @@
     margin:10px -15px 6px;padding:8px 15px;
     background:rgba(255,248,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid #f4e6d5;
   }
-  .tabs{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+  .tabs{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;padding:2px 1px}
   .tabs::-webkit-scrollbar{display:none}
   .readbtn{
     flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:none;border-radius:999px;
@@ -71,7 +71,7 @@
     transition:.15s;
   }
   .tab.on{background:#1f2937;border-color:#1f2937;color:#fff}
-  .tab .tn{display:block;font-size:10px;opacity:.8;font-weight:800;margin-top:1px}
+  .tab .tn{display:block;font-size:10px;line-height:1.2;opacity:.8;font-weight:800;margin-top:2px}
   @media (min-width:700px){
     .tabs{overflow:visible}
   }
