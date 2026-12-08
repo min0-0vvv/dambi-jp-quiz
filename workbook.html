@@ -1422,7 +1422,7 @@ var DATA = {
      "ko": "정말 좋아해요! 영화를 정말 좋아해요!",
      "hl": [
       "だいすきです",
-      "が"
+      "えいがが"
      ]
     },
     {
@@ -3031,15 +3031,17 @@ function speakAll(texts){
 /* ================= 하이라이트 ================= */
 function markHL(text, hls){
   hls = hls || [];
-  var out = "", i = 0;
+  var out = "", i = 0, used = {};
   while (i < text.length) {
     var best = -1, bl = 0;
     for (var k = 0; k < hls.length; k++) {
+      if (used[k]) continue;
       var p = text.indexOf(hls[k], i);
       if (p < 0) continue;
       if (best < 0 || p < best || (p === best && hls[k].length > bl)) { best = p; bl = hls[k].length; }
     }
     if (best < 0) { out += esc(text.slice(i)); break; }
+    for (var u2 = 0; u2 < hls.length; u2++) { if (!used[u2] && text.indexOf(hls[u2], i) === best) { used[u2] = 1; break; } }
     out += esc(text.slice(i, best)) + '<mark class="hl">' + esc(text.slice(best, best + bl)) + "</mark>";
     i = best + bl;
   }
@@ -3098,7 +3100,7 @@ function wordsHTML(u){
 }
 
 /* ================= 문제 ================= */
-function quizHTML(q, unit){
+function quizHTML(q, unit, qn){
   var typeName = { blank: "빈칸", choice: "객관식", type: "타자", order: "단어 조합" }[q.type];
   var qtext;
   if (q.type === "blank") {
@@ -3107,7 +3109,7 @@ function quizHTML(q, unit){
     qtext = esc(q.q);
   }
   var h = '<div class="qcard" data-qid="' + q.id + '" style="--acc:' + unit.acc + ";--accbg:" + unit.accbg + ";--accbd:" + unit.accbd + '">' +
-          '<div class="qh"><span class="qn">Q' + q.id.replace(/[^0-9]/g, "") + '</span><span class="qt">' + typeName + "</span>" +
+          '<div class="qh"><span class="qn">Q' + qn + '</span><span class="qt">' + typeName + "</span>" +
           '<span class="done" data-done style="display:' + (ST.q[q.id] ? "inline" : "none") + '">✓ 맞혔어요</span></div>' +
           '<p class="q">' + qtext + "</p>";
 
@@ -3160,7 +3162,7 @@ function unitPanelHTML(u){
 
   h += '<div class="steptitle" id="' + u.id + '-s4"><span class="n">STEP 4</span><h3>연습 문제</h3>' +
        '<span class="cnt" data-qcount="' + u.id + '"></span></div>';
-  h += '<div>' + u.quiz.map(function (q) { return quizHTML(q, u); }).join("") + "</div>";
+  h += '<div>' + u.quiz.map(function (q, qi) { return quizHTML(q, u, qi + 1); }).join("") + "</div>";
   return h + "</section>";
 }
 
