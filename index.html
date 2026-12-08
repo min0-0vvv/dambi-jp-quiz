@@ -32,6 +32,13 @@
   }
   .top .sub{margin:0;font-size:12.5px;color:#9a7b63}
   .top .sub b{color:#ea580c}
+  .top .wblink{
+    display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:7px 14px;border-radius:999px;
+    background:#fff;border:1.5px solid #fed7aa;color:#c2410c;font-size:12px;font-weight:900;text-decoration:none;
+    box-shadow:0 4px 12px -8px rgba(234,88,12,.65);transition:.15s;
+  }
+  .top .wblink:hover{background:#fff7ed;border-color:#fb923c}
+  .top .wblink:active{transform:scale(.97)}
 
   /* mode tabs */
   .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}
@@ -200,6 +207,7 @@
   <header class="top">
     <h1>담비의 일본어 퀴즈</h1>
     <p class="sub">1~17일차에 배운 단어 <b id="totalWords">179</b>개 · 3초 안에 답하기</p>
+    <a class="wblink" href="workbook.html">📖 통합 학습지</a>
   </header>
 
   <button class="setupbar" id="setupBar"><span id="setupText">설정 접기</span><span class="chev" id="setupChev">▴</span></button>

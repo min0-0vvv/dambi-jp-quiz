@@ -1,0 +1,3500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8f0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="일본어 학습지">
+<title>담비의 일본어 학습지 · 1~17일차</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ea580c'/%3E%3Ctext x='50' y='72' font-size='56' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%81%82%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100dvh;color:#1f2937;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:#fff8f0;
+    background-image:
+      radial-gradient(900px 520px at 6% -8%, #ffe6c2 0%, rgba(255,230,194,0) 62%),
+      radial-gradient(760px 460px at 104% 2%, #e7e1ff 0%, rgba(231,225,255,0) 58%);
+    background-attachment:fixed;
+    line-height:1.5;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:14px 15px calc(40px + env(safe-area-inset-bottom))}
+  .jp{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP","Apple SD Gothic Neo",sans-serif}
+
+  /* ---------- header ---------- */
+  .top{text-align:center;padding:6px 0 8px}
+  .brand{display:inline-block;font-size:11.5px;font-weight:900;color:#c2410c;background:#fff1e6;border:1px solid #fed7aa;border-radius:999px;padding:4px 11px;letter-spacing:.2px}
+  .top h1{
+    margin:9px 0 4px;font-size:25px;letter-spacing:-.7px;font-weight:900;
+    background:linear-gradient(92deg,#ea580c 0%,#db2777 55%,#7c3aed 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .top .sub{margin:0;font-size:12.5px;color:#9a7b63;font-weight:700}
+  .pills{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:11px 0 4px}
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1.5px solid #efe3d4;
+    background:#fff;color:#8a7561;font-family:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;
+  }
+  .pill:hover{border-color:#fdba74;color:#c2410c}
+  .pill.acc{background:linear-gradient(180deg,#fb923c,#ea580c);border-color:#ea580c;color:#fff;box-shadow:0 6px 14px -8px rgba(234,88,12,.8)}
+  .hprog{display:flex;gap:10px;justify-content:center;font-size:11.5px;font-weight:800;color:#a08a75;margin:9px 0 2px}
+  .hprog b{color:#ea580c;font-size:13px}
+  .hbar{height:5px;border-radius:99px;background:#f3e7d9;overflow:hidden;margin:6px auto 0;max-width:320px}
+  .hbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fb923c,#db2777);transition:width .3s}
+
+  /* ---------- tabs + 읽기 도우미 토글 ---------- */
+  .tabbar{
+    position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:7px;
+    margin:10px -15px 6px;padding:8px 15px;
+    background:rgba(255,248,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid #f4e6d5;
+  }
+  .tabs{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .readbtn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:none;border-radius:999px;
+    padding:8px 12px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;line-height:1.2;
+    background:linear-gradient(180deg,#fde68a,#fbbf24);color:#7c2d12;
+    box-shadow:0 4px 10px -6px rgba(180,83,9,.75);white-space:nowrap;transition:.15s;
+  }
+  .readbtn.on{background:#1f2937;color:#fde68a;box-shadow:none}
+  .readbtn:active{transform:scale(.97)}
+  .readnote{font-size:10.5px;font-weight:700;color:#b39c85;text-align:center;margin:2px 0 0}
+  .no-read .rd,.no-read .wrd{display:none !important}
+  .tab{
+    flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;
+    border:1.5px solid #f2e4d3;background:#fff;color:#8a7561;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+    transition:.15s;
+  }
+  .tab.on{background:#1f2937;border-color:#1f2937;color:#fff}
+  .tab .tn{font-size:10.5px;opacity:.75;font-weight:800}
+  @media (min-width:620px){
+    .tabs{flex-wrap:wrap;overflow:visible}
+  }
+
+  /* ---------- panel ---------- */
+  .panel{display:none;animation:pop .2s ease-out}
+  .panel.on{display:block}
+  @keyframes pop{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .uhead{
+    display:flex;gap:11px;align-items:center;background:#fff;border-radius:20px;padding:13px 14px;margin:6px 0 10px;
+    border:1px solid #fff;box-shadow:0 8px 22px -16px rgba(146,86,30,.4);
+  }
+  .uicon{
+    flex:0 0 auto;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;
+    background:var(--accbg);border:1.5px solid var(--accbd);
+  }
+  .uhead h2{margin:0;font-size:17px;letter-spacing:-.4px}
+  .uhead h2 span{color:var(--acc)}
+  .uhead p{margin:2px 0 0;font-size:12px;color:#a08a75;font-weight:700}
+  .uhead .chatjp{font-size:13px;color:#b9a492;font-weight:800}
+  .uhead .hidebtn{margin-left:auto;flex:0 0 auto;align-self:flex-start;border:1.5px solid #efe3d4;background:#fffdfa;color:#9a8570;border-radius:11px;font-family:inherit;font-size:11px;font-weight:800;padding:6px 9px;cursor:pointer}
+
+  .intro{background:var(--accbg);border:1px solid var(--accbd);border-radius:15px;padding:10px 13px;font-size:12.5px;font-weight:700;color:#6b5a49;margin:0 0 4px}
+
+  .steptitle{display:flex;align-items:center;gap:8px;margin:20px 0 9px;scroll-margin-top:62px}
+  .steptitle .n{
+    flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:.6px;color:#fff;background:var(--acc);
+    border-radius:7px;padding:3px 7px;
+  }
+  .steptitle h3{margin:0;font-size:14.5px;letter-spacing:-.3px}
+  .steptitle .cnt{margin-left:auto;font-size:11.5px;font-weight:800;color:#b09a84}
+  .steptitle .sayall{
+    margin-left:auto;border:1.5px solid var(--accbd);background:#fff;color:var(--acc);border-radius:999px;
+    font-family:inherit;font-size:11.5px;font-weight:800;padding:5px 11px;cursor:pointer;
+  }
+
+  /* ---------- dialogue ---------- */
+  .scene{font-size:11.5px;font-weight:800;color:#b09a84;text-align:center;margin:6px 0 4px}
+  .chat{background:linear-gradient(180deg,#fffdfb,#fffaf3);border:1px solid #f7e9d8;border-radius:22px;padding:10px 11px 14px}
+  .line{display:flex;gap:8px;align-items:flex-end;margin:9px 0}
+  .line.p{flex-direction:row-reverse}
+  .ava{flex:0 0 auto;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#fff;border:1.5px solid #f2e4d3;box-shadow:0 2px 5px rgba(120,80,40,.08)}
+  .line.d .ava{border-color:#fed7aa}
+  .line.p .ava{border-color:#ddd6fe}
+  .bub{max-width:80%;background:#fff;border:1px solid #f2e4d3;border-radius:16px;padding:8px 11px 9px;box-shadow:0 2px 7px rgba(120,80,40,.05)}
+  .line.d .bub{border-top-left-radius:5px;background:#fffaf3}
+  .line.p .bub{border-top-right-radius:5px;background:#faf8ff}
+  .line .who{font-size:10px;font-weight:900;color:#b9a492;letter-spacing:.2px;margin-bottom:1px}
+  .line.d .who{color:#c58a4a}
+  .line.p .who{color:#8b7bb8}
+  .bub .jp{font-size:16.5px;font-weight:700;color:#1c1917;line-height:1.55;word-break:keep-all}
+  .bub .aux{margin-top:3px;font-size:11.5px;line-height:1.45}
+  .bub .rd{display:block;color:#0f766e;font-weight:800}
+  .bub .ko{display:block;color:#8a7561;font-weight:700}
+  .say{
+    display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1px solid #e7d8c6;
+    background:#fff;font-size:11px;cursor:pointer;vertical-align:-2px;margin-left:5px;line-height:1;padding:0;
+  }
+  .say:hover{border-color:#fb923c;background:#fff7ed}
+  .sep{display:flex;align-items:center;gap:8px;margin:12px 2px 6px;font-size:11px;font-weight:900;color:#b9a492}
+  .sep:before,.sep:after{content:"";flex:1;height:1px;background:#f0e2d1}
+  mark.hl{background:linear-gradient(180deg,transparent 55%,#fde68a 55%);color:inherit;padding:0 .5px;border-radius:2px;font-weight:800}
+  .hide-ko .ko{display:none !important}
+  .legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:10.5px;color:#b09a84;font-weight:800;margin:7px 0 0}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#fde68a;margin-right:3px;vertical-align:-1px}
+
+  /* ---------- grammar ---------- */
+  .gcard{background:#fff;border:1px solid #f4e6d5;border-left:4px solid var(--acc);border-radius:16px;padding:12px 13px;margin:0 0 10px;box-shadow:0 6px 18px -16px rgba(146,86,30,.45)}
+  .gcard .gt{font-size:14.5px;font-weight:900;letter-spacing:-.3px}
+  .gcard .gf{display:inline-block;margin:7px 0 6px;padding:4px 9px;border-radius:9px;background:var(--accbg);border:1px solid var(--accbd);font-size:12px;font-weight:800;color:#6b5a49;font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+  .gcard .gd{margin:0 0 8px;font-size:12.5px;color:#6b5a49;font-weight:600;line-height:1.6}
+  .gex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .gex li{background:#fffdfa;border:1px dashed #f0e0cd;border-radius:12px;padding:7px 10px}
+  .gex .jp{font-size:15px;font-weight:700;color:#1c1917;line-height:1.5}
+  .gex .aux{margin-top:2px;font-size:11px;line-height:1.45}
+  .gex .rd{display:block;color:#0f766e;font-weight:800}
+  .gex .ko{display:block;color:#9a8570;font-weight:700}
+
+  /* ---------- words ---------- */
+  .wordgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  @media (min-width:600px){ .wordgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .wcard{
+    position:relative;display:flex;flex-direction:column;gap:1px;text-align:left;cursor:pointer;
+    background:#fff;border:1.5px solid #f2e4d3;border-radius:13px;padding:8px 10px 9px;transition:.14s;
+  }
+  .wcard .wjp{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;font-size:14.5px;font-weight:800;color:#1c1917;line-height:1.35;word-break:keep-all}
+  .wcard .wrd{font-size:10.5px;font-weight:800;color:#0f766e}
+  .wcard .wmn{font-size:11px;font-weight:700;color:#9a8570}
+  .wcard .box{
+    position:absolute;top:7px;right:8px;width:16px;height:16px;border-radius:5px;border:1.5px solid #e7d8c6;background:#fff;
+    display:grid;place-items:center;font-size:10px;color:transparent;line-height:1;
+  }
+  .wcard .wsay{position:absolute;bottom:6px;right:7px;border:none;background:transparent;font-size:11px;opacity:.55;cursor:pointer;padding:1px}
+  .wcard.on{border-color:var(--acc);background:var(--accbg)}
+  .wcard.on .box{background:var(--acc);border-color:var(--acc);color:#fff}
+  .wcard .daytag{position:absolute;top:6px;left:8px;font-size:9px;font-weight:900;color:#c9b8a6}
+
+  /* ---------- quiz ---------- */
+  .qcard{background:#fff;border:1px solid #f4e6d5;border-radius:16px;padding:12px 13px;margin:0 0 10px;box-shadow:0 6px 18px -18px rgba(146,86,30,.5)}
+  .qcard .qh{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .qcard .qn{font-size:10px;font-weight:900;color:#b9a492}
+  .qcard .qt{font-size:9.5px;font-weight:900;letter-spacing:.4px;color:var(--acc);background:var(--accbg);border:1px solid var(--accbd);border-radius:6px;padding:2px 6px}
+  .qcard .done{margin-left:auto;font-size:10px;font-weight:900;color:#059669}
+  .qcard .q{margin:0 0 9px;font-size:13.5px;font-weight:800;color:#3b2f26;line-height:1.6}
+  .qcard .q .blank{display:inline-block;min-width:38px;border-bottom:2px solid var(--acc);margin:0 2px;transform:translateY(2px)}
+  .qcard .q .qjp{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;font-size:15.5px}
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .opt{
+    display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+    padding:9px 11px;border-radius:11px;border:1.5px solid #efe3d4;background:#fffdfa;
+    font-family:inherit;font-size:13.5px;font-weight:800;color:#4b3f35;cursor:pointer;transition:.12s;
+  }
+  .opt .num{flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:#f4e9dc;color:#a08a75;display:grid;place-items:center;font-size:10px;font-weight:900}
+  .opt .ooo{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+  .opt:hover{border-color:#fdba74}
+  .opt.ok{border-color:#10b981;background:#ecfdf5;color:#047857}
+  .opt.ok .num{background:#10b981;color:#fff}
+  .opt.no{border-color:#f43f5e;background:#fff1f2;color:#be123c}
+  .opt.no .num{background:#f43f5e;color:#fff}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:8px;border-radius:11px;padding:9px 11px;font-size:12px;font-weight:800;line-height:1.55}
+  .fb.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857}
+  .fb.no{background:#fff1f2;border:1px solid #fecdd3;color:#be123c}
+  .fb .why{display:block;margin-top:4px;font-weight:700;color:#6b5a49;font-size:11.5px}
+
+  .field{display:flex;gap:6px}
+  .field input{
+    flex:1;min-width:0;padding:11px 12px;border-radius:11px;border:2px solid #ede0d0;background:#fffdfa;
+    font-family:inherit;font-size:15px;font-weight:800;color:#1c1917;outline:none;
+  }
+  .field input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(251,146,60,.14)}
+  .field input::placeholder{color:#c9b8a6;font-weight:700;font-size:12px}
+  .btn{
+    font-family:inherit;border:none;border-radius:11px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;
+    background:var(--acc);color:#fff;white-space:nowrap;
+  }
+  .btn.ghost{background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa}
+  .hint{margin:6px 0 0;font-size:10.5px;font-weight:700;color:#b39c85;line-height:1.5}
+  .build{display:flex;flex-wrap:wrap;gap:5px;min-height:38px;padding:6px;border-radius:11px;border:1.5px dashed var(--accbd);background:#fffdfa;margin-bottom:7px}
+  .pieces{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .pc{
+    font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+    border:1.5px solid #efe3d4;background:#fff;color:#4b3f35;border-radius:9px;padding:6px 10px;
+    font-size:13px;font-weight:800;cursor:pointer;
+  }
+  .pc:hover{border-color:var(--acc)}
+  .pc.used{display:none}
+  .pc.in{border-color:var(--acc);background:var(--accbg)}
+  .build:empty:before{content:"단어를 눌러 문장을 만드세요";font-size:11px;font-weight:700;color:#c2ae9b;padding:4px 3px}
+
+  /* ---------- vocab tab ---------- */
+  .vtools{display:flex;gap:7px;align-items:center;margin:0 0 8px}
+  .vtools input{
+    flex:1;min-width:0;padding:9px 12px;border-radius:11px;border:1.5px solid #f2e4d3;background:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:700;outline:none;
+  }
+  .vtools input:focus{border-color:#fb923c}
+  .daychips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+  .daychips::-webkit-scrollbar{display:none}
+  @media (min-width:560px){ .daychips{flex-wrap:wrap;overflow:visible} }
+  .dchip{
+    flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1.5px solid #f2e4d3;background:#fff;
+    font-family:inherit;font-size:11.5px;font-weight:800;color:#8a7561;cursor:pointer;
+  }
+  .dchip.on{background:#1f2937;border-color:#1f2937;color:#fff}
+  .dgroup{margin:12px 0 0}
+  .dgroup h4{margin:0 0 6px;font-size:11.5px;font-weight:900;color:#b09a84;letter-spacing:.2px}
+  .empty{text-align:center;font-size:12.5px;font-weight:800;color:#b09a84;padding:26px 0}
+
+  footer{text-align:center;font-size:11px;color:#c2ae9b;font-weight:700;padding:22px 0 4px;line-height:1.7}
+  footer a{color:#ea580c;text-decoration:none;font-weight:800}
+  #toast{
+    position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
+    background:rgba(41,37,36,.94);color:#fff;border-radius:14px;padding:12px 14px;font-size:12.5px;
+    font-weight:700;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+</style>
+</head>
+<body class="no-read">
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">🌐 담비의 일본어 학습지</div>
+    <h1>1~17일차 통합 학습</h1>
+    <p class="sub">배운 <b>179</b>개 단어·표현으로 읽고 · 듣고 · 풀기</p>
+    <div class="pills">
+      <a class="pill acc" href="index.html">⏱ 3초 퀴즈로</a>
+      <button class="readbtn" type="button" data-read-toggle>👁 한글 발음 보기</button>
+      <button class="pill" id="btnReset">기록 지우기</button>
+    </div>
+    <p class="readnote">한글 발음은 기본으로 가려 둬요 · 필요할 때만 켜서 확인해요</p>
+    <div class="hprog"><span>단어 <b id="pw">0</b>/179</span><span>문제 <b id="pq">0</b>/37</span></div>
+    <div class="hbar"><i id="hfill"></i></div>
+  </header>
+
+  <div class="tabbar">
+    <nav class="tabs" id="tabs"></nav>
+    <button class="readbtn" type="button" data-read-toggle>👁 한글 발음 보기</button>
+  </div>
+
+  <main id="panels"></main>
+
+  <footer>
+    1~17일차 수업에서 배운 단어·표현만으로 만들었어요 · 한자·가타카나 없이 히라가나로만<br>
+    발음은 폰의 일본어 음성으로 들려줘요 🔊 · <a href="index.html">3초 퀴즈 사이트</a>
+  </footer>
+</div>
+
+<script>
+var DATA = {
+ "vocab": [
+  {
+   "day": 1,
+   "jp": "あい",
+   "read": "아이",
+   "ko": "사랑"
+  },
+  {
+   "day": 1,
+   "jp": "いえ",
+   "read": "이에",
+   "ko": "집"
+  },
+  {
+   "day": 1,
+   "jp": "あおい",
+   "read": "아오이",
+   "ko": "파랗다, 파란"
+  },
+  {
+   "day": 1,
+   "jp": "これ、ください",
+   "read": "코레, 쿠다사이",
+   "ko": "이거 주세요"
+  },
+  {
+   "day": 1,
+   "jp": "おはようございます",
+   "read": "오하요오고자이마스",
+   "ko": "안녕하세요 (아침)"
+  },
+  {
+   "day": 1,
+   "jp": "おはよう",
+   "read": "오하요오",
+   "ko": "안녕 (아침)"
+  },
+  {
+   "day": 2,
+   "jp": "かき",
+   "read": "카키",
+   "ko": "감"
+  },
+  {
+   "day": 2,
+   "jp": "き",
+   "read": "키",
+   "ko": "나무"
+  },
+  {
+   "day": 2,
+   "jp": "こえ",
+   "read": "코에",
+   "ko": "목소리"
+  },
+  {
+   "day": 2,
+   "jp": "いけ",
+   "read": "이케",
+   "ko": "연못"
+  },
+  {
+   "day": 2,
+   "jp": "すみません",
+   "read": "스미마센",
+   "ko": "저기요, 죄송합니다"
+  },
+  {
+   "day": 2,
+   "jp": "ありがとうございます",
+   "read": "아리가토오고자이마스",
+   "ko": "감사합니다"
+  },
+  {
+   "day": 2,
+   "jp": "ありがとう",
+   "read": "아리가토오",
+   "ko": "고마워"
+  },
+  {
+   "day": 3,
+   "jp": "すし",
+   "read": "스시",
+   "ko": "초밥"
+  },
+  {
+   "day": 3,
+   "jp": "せかい",
+   "read": "세카이",
+   "ko": "세계"
+  },
+  {
+   "day": 3,
+   "jp": "すき",
+   "read": "스키",
+   "ko": "좋아함"
+  },
+  {
+   "day": 3,
+   "jp": "さけ",
+   "read": "사케",
+   "ko": "술, 연어"
+  },
+  {
+   "day": 3,
+   "jp": "おいしいです",
+   "read": "오이시이데스",
+   "ko": "맛있어요"
+  },
+  {
+   "day": 3,
+   "jp": "おいしい",
+   "read": "오이시이",
+   "ko": "맛있어"
+  },
+  {
+   "day": 3,
+   "jp": "うまい",
+   "read": "우마이",
+   "ko": "맛있어"
+  },
+  {
+   "day": 3,
+   "jp": "すきです",
+   "read": "스키데스",
+   "ko": "좋아해요"
+  },
+  {
+   "day": 3,
+   "jp": "だいすき",
+   "read": "다이스키",
+   "ko": "정말 좋아해"
+  },
+  {
+   "day": 4,
+   "jp": "くつ",
+   "read": "쿠츠",
+   "ko": "신발"
+  },
+  {
+   "day": 4,
+   "jp": "て",
+   "read": "테",
+   "ko": "손"
+  },
+  {
+   "day": 4,
+   "jp": "ちかてつ",
+   "read": "치카테츠",
+   "ko": "지하철"
+  },
+  {
+   "day": 4,
+   "jp": "つき",
+   "read": "츠키",
+   "ko": "달"
+  },
+  {
+   "day": 4,
+   "jp": "ちょっとまってください",
+   "read": "춋토 맛테 쿠다사이",
+   "ko": "잠시만 기다려 주세요"
+  },
+  {
+   "day": 4,
+   "jp": "ちょっとまって",
+   "read": "춋토 맛테",
+   "ko": "잠깐만"
+  },
+  {
+   "day": 4,
+   "jp": "だいじょうぶです",
+   "read": "다이죠부데스",
+   "ko": "괜찮아요"
+  },
+  {
+   "day": 4,
+   "jp": "だいじょうぶ",
+   "read": "다이죠부",
+   "ko": "괜찮아"
+  },
+  {
+   "day": 5,
+   "jp": "ねこ",
+   "read": "네코",
+   "ko": "고양이"
+  },
+  {
+   "day": 5,
+   "jp": "いぬ",
+   "read": "이누",
+   "ko": "강아지, 개"
+  },
+  {
+   "day": 5,
+   "jp": "にく",
+   "read": "니쿠",
+   "ko": "고기"
+  },
+  {
+   "day": 5,
+   "jp": "なつ",
+   "read": "나츠",
+   "ko": "여름"
+  },
+  {
+   "day": 5,
+   "jp": "わかりません",
+   "read": "와카리마센",
+   "ko": "모르겠습니다"
+  },
+  {
+   "day": 5,
+   "jp": "わからない",
+   "read": "와카라나이",
+   "ko": "모르겠어"
+  },
+  {
+   "day": 5,
+   "jp": "わかんない",
+   "read": "와칸나이",
+   "ko": "몰라"
+  },
+  {
+   "day": 6,
+   "jp": "はな",
+   "read": "하나",
+   "ko": "꽃, 코"
+  },
+  {
+   "day": 6,
+   "jp": "ひと",
+   "read": "히토",
+   "ko": "사람"
+  },
+  {
+   "day": 6,
+   "jp": "ほし",
+   "read": "호시",
+   "ko": "별"
+  },
+  {
+   "day": 6,
+   "jp": "ふね",
+   "read": "후네",
+   "ko": "배 (타는 배)"
+  },
+  {
+   "day": 6,
+   "jp": "おねがいします",
+   "read": "오네가이시마스",
+   "ko": "부탁합니다"
+  },
+  {
+   "day": 6,
+   "jp": "おねがい",
+   "read": "오네가이",
+   "ko": "부탁해"
+  },
+  {
+   "day": 6,
+   "jp": "いただきます",
+   "read": "이타다키마스",
+   "ko": "잘 먹겠습니다"
+  },
+  {
+   "day": 7,
+   "jp": "みみ",
+   "read": "미미",
+   "ko": "귀"
+  },
+  {
+   "day": 7,
+   "jp": "め",
+   "read": "메",
+   "ko": "눈 (신체)"
+  },
+  {
+   "day": 7,
+   "jp": "あめ",
+   "read": "아메",
+   "ko": "비, 사탕"
+  },
+  {
+   "day": 7,
+   "jp": "くも",
+   "read": "쿠모",
+   "ko": "구름, 거미"
+  },
+  {
+   "day": 7,
+   "jp": "きみ",
+   "read": "키미",
+   "ko": "너"
+  },
+  {
+   "day": 7,
+   "jp": "ごめんなさい",
+   "read": "고멘나사이",
+   "ko": "죄송합니다, 미안해요"
+  },
+  {
+   "day": 7,
+   "jp": "ごめん",
+   "read": "고멘",
+   "ko": "미안해"
+  },
+  {
+   "day": 7,
+   "jp": "ごちそうさまでした",
+   "read": "고치소오사마데시타",
+   "ko": "잘 먹었습니다"
+  },
+  {
+   "day": 8,
+   "jp": "やま",
+   "read": "야마",
+   "ko": "산"
+  },
+  {
+   "day": 8,
+   "jp": "ゆき",
+   "read": "유키",
+   "ko": "눈 (날씨)"
+  },
+  {
+   "day": 8,
+   "jp": "ゆめ",
+   "read": "유메",
+   "ko": "꿈"
+  },
+  {
+   "day": 8,
+   "jp": "へや",
+   "read": "헤야",
+   "ko": "방"
+  },
+  {
+   "day": 8,
+   "jp": "やすみ",
+   "read": "야스미",
+   "ko": "휴일, 휴식"
+  },
+  {
+   "day": 8,
+   "jp": "おやすみなさい",
+   "read": "오야스미나사이",
+   "ko": "안녕히 주무세요"
+  },
+  {
+   "day": 8,
+   "jp": "おやすみ",
+   "read": "오야스미",
+   "ko": "잘 자"
+  },
+  {
+   "day": 8,
+   "jp": "すごい",
+   "read": "스고이",
+   "ko": "대단해"
+  },
+  {
+   "day": 8,
+   "jp": "すごいです",
+   "read": "스고이데스",
+   "ko": "대단해요"
+  },
+  {
+   "day": 9,
+   "jp": "そら",
+   "read": "소라",
+   "ko": "하늘"
+  },
+  {
+   "day": 9,
+   "jp": "くるま",
+   "read": "쿠루마",
+   "ko": "자동차"
+  },
+  {
+   "day": 9,
+   "jp": "さくら",
+   "read": "사쿠라",
+   "ko": "벚꽃"
+  },
+  {
+   "day": 9,
+   "jp": "よる",
+   "read": "요루",
+   "ko": "밤"
+  },
+  {
+   "day": 9,
+   "jp": "しろ",
+   "read": "시로",
+   "ko": "하얀색, 성"
+  },
+  {
+   "day": 9,
+   "jp": "おしろ",
+   "read": "오시로",
+   "ko": "성"
+  },
+  {
+   "day": 9,
+   "jp": "いくらですか",
+   "read": "이쿠라데스카",
+   "ko": "얼마예요?"
+  },
+  {
+   "day": 9,
+   "jp": "いくら",
+   "read": "이쿠라",
+   "ko": "얼마야?"
+  },
+  {
+   "day": 9,
+   "jp": "またね",
+   "read": "마타네",
+   "ko": "또 봐"
+  },
+  {
+   "day": 9,
+   "jp": "さようなら",
+   "read": "사요나라",
+   "ko": "안녕히 가세요"
+  },
+  {
+   "day": 10,
+   "jp": "わたし",
+   "read": "와타시",
+   "ko": "나, 저"
+  },
+  {
+   "day": 10,
+   "jp": "ほん",
+   "read": "혼",
+   "ko": "책"
+  },
+  {
+   "day": 10,
+   "jp": "にほん",
+   "read": "니혼",
+   "ko": "일본"
+  },
+  {
+   "day": 10,
+   "jp": "かわ",
+   "read": "카와",
+   "ko": "강"
+  },
+  {
+   "day": 10,
+   "jp": "すしをください",
+   "read": "스시오 쿠다사이",
+   "ko": "초밥을 주세요"
+  },
+  {
+   "day": 10,
+   "jp": "ほんとうですか",
+   "read": "혼토오데스카",
+   "ko": "정말이에요?"
+  },
+  {
+   "day": 10,
+   "jp": "ほんとう",
+   "read": "혼토오",
+   "ko": "진짜?, 정말?"
+  },
+  {
+   "day": 11,
+   "jp": "かぎ",
+   "read": "카기",
+   "ko": "열쇠"
+  },
+  {
+   "day": 11,
+   "jp": "めがね",
+   "read": "메가네",
+   "ko": "안경"
+  },
+  {
+   "day": 11,
+   "jp": "えいが",
+   "read": "에이가",
+   "ko": "영화"
+  },
+  {
+   "day": 11,
+   "jp": "おんがく",
+   "read": "온가쿠",
+   "ko": "음악"
+  },
+  {
+   "day": 11,
+   "jp": "がんばって",
+   "read": "간밧테",
+   "ko": "힘내!, 파이팅!"
+  },
+  {
+   "day": 11,
+   "jp": "これがいい",
+   "read": "코레가 이이",
+   "ko": "이게 좋아요"
+  },
+  {
+   "day": 12,
+   "jp": "かぜ",
+   "read": "카제",
+   "ko": "바람, 감기"
+  },
+  {
+   "day": 12,
+   "jp": "みず",
+   "read": "미즈",
+   "ko": "물"
+  },
+  {
+   "day": 12,
+   "jp": "ちず",
+   "read": "치즈",
+   "ko": "지도"
+  },
+  {
+   "day": 12,
+   "jp": "かぞく",
+   "read": "카조쿠",
+   "ko": "가족"
+  },
+  {
+   "day": 12,
+   "jp": "ぜんぜんだいじょうぶ",
+   "read": "젠젠 다이죠부",
+   "ko": "전혀 괜찮아요, 완전 괜찮아"
+  },
+  {
+   "day": 12,
+   "jp": "おみずおねがいします",
+   "read": "오미즈 오네가이시마스",
+   "ko": "물 좀 부탁드립니다"
+  },
+  {
+   "day": 13,
+   "jp": "ともだち",
+   "read": "토모다치",
+   "ko": "친구"
+  },
+  {
+   "day": 13,
+   "jp": "でんわ",
+   "read": "덴와",
+   "ko": "전화"
+  },
+  {
+   "day": 13,
+   "jp": "まど",
+   "read": "마도",
+   "ko": "창문"
+  },
+  {
+   "day": 13,
+   "jp": "からだ",
+   "read": "카라다",
+   "ko": "몸"
+  },
+  {
+   "day": 13,
+   "jp": "どこですか",
+   "read": "도코데스카",
+   "ko": "어디예요?"
+  },
+  {
+   "day": 13,
+   "jp": "だれですか",
+   "read": "다레데스카",
+   "ko": "누구세요?"
+  },
+  {
+   "day": 14,
+   "jp": "かばん",
+   "read": "카방",
+   "ko": "가방"
+  },
+  {
+   "day": 14,
+   "jp": "ことば",
+   "read": "코토바",
+   "ko": "말, 단어"
+  },
+  {
+   "day": 14,
+   "jp": "あそぶ",
+   "read": "아소부",
+   "ko": "놀다"
+  },
+  {
+   "day": 14,
+   "jp": "たべる",
+   "read": "타베루",
+   "ko": "먹다"
+  },
+  {
+   "day": 14,
+   "jp": "おぼえる",
+   "read": "오보에루",
+   "ko": "기억하다, 외우다"
+  },
+  {
+   "day": 14,
+   "jp": "こんばんは",
+   "read": "곤방와",
+   "ko": "안녕하세요 (저녁 인사)"
+  },
+  {
+   "day": 14,
+   "jp": "すばらしい",
+   "read": "스바라시이",
+   "ko": "멋지다, 대단하다"
+  },
+  {
+   "day": 15,
+   "jp": "さんぽ",
+   "read": "산포",
+   "ko": "산책"
+  },
+  {
+   "day": 15,
+   "jp": "いっぱい",
+   "read": "잇파이",
+   "ko": "가득, 많이"
+  },
+  {
+   "day": 15,
+   "jp": "えんぴつ",
+   "read": "엔피츠",
+   "ko": "연필"
+  },
+  {
+   "day": 15,
+   "jp": "きっぷ",
+   "read": "킷푸",
+   "ko": "표, 승차권"
+  },
+  {
+   "day": 15,
+   "jp": "たんぽぽ",
+   "read": "탄포포",
+   "ko": "민들레"
+  },
+  {
+   "day": 15,
+   "jp": "おなか",
+   "read": "오나카",
+   "ko": "배 (몸)"
+  },
+  {
+   "day": 15,
+   "jp": "おなか いっぱい",
+   "read": "오나카 잇파이",
+   "ko": "배불러요"
+  },
+  {
+   "day": 15,
+   "jp": "しっぱい",
+   "read": "싯파이",
+   "ko": "실패, 실수"
+  },
+  {
+   "day": 15,
+   "jp": "しっぱいしました",
+   "read": "싯파이시마시타",
+   "ko": "실패했어요, 실수했어요"
+  },
+  {
+   "day": 15,
+   "jp": "しんぱい",
+   "read": "신파이",
+   "ko": "걱정"
+  },
+  {
+   "day": 15,
+   "jp": "すく",
+   "read": "스쿠",
+   "ko": "비다"
+  },
+  {
+   "day": 15,
+   "jp": "すいた",
+   "read": "스이타",
+   "ko": "비었다, 배고프다"
+  },
+  {
+   "day": 15,
+   "jp": "すこし",
+   "read": "스코시",
+   "ko": "조금, 약간"
+  },
+  {
+   "day": 15,
+   "jp": "また",
+   "read": "마타",
+   "ko": "또, 다시"
+  },
+  {
+   "day": 15,
+   "jp": "きょう",
+   "read": "쿄-",
+   "ko": "오늘"
+  },
+  {
+   "day": 15,
+   "jp": "どこ",
+   "read": "도코",
+   "ko": "어디"
+  },
+  {
+   "day": 15,
+   "jp": "まだ",
+   "read": "마다",
+   "ko": "아직"
+  },
+  {
+   "day": 15,
+   "jp": "だれ",
+   "read": "다레",
+   "ko": "누구"
+  },
+  {
+   "day": 15,
+   "jp": "ぜんぶ",
+   "read": "젠부",
+   "ko": "전부, 모두"
+  },
+  {
+   "day": 15,
+   "jp": "とても",
+   "read": "토테모",
+   "ko": "매우, 정말, 아주"
+  },
+  {
+   "day": 15,
+   "jp": "なか",
+   "read": "나카",
+   "ko": "안, 속, 가운데"
+  },
+  {
+   "day": 15,
+   "jp": "もの",
+   "read": "모노",
+   "ko": "물건, 것"
+  },
+  {
+   "day": 15,
+   "jp": "それ",
+   "read": "소레",
+   "ko": "그것"
+  },
+  {
+   "day": 15,
+   "jp": "まえ",
+   "read": "마에",
+   "ko": "앞, 전"
+  },
+  {
+   "day": 15,
+   "jp": "こんな",
+   "read": "콘나",
+   "ko": "이런, 이러한"
+  },
+  {
+   "day": 15,
+   "jp": "おなじ",
+   "read": "오나지",
+   "ko": "같다, 같은"
+  },
+  {
+   "day": 15,
+   "jp": "じかん",
+   "read": "지칸",
+   "ko": "시간"
+  },
+  {
+   "day": 15,
+   "jp": "いっしょ",
+   "read": "잇쇼",
+   "ko": "함께, 같이"
+  },
+  {
+   "day": 15,
+   "jp": "うた",
+   "read": "우타",
+   "ko": "노래"
+  },
+  {
+   "day": 15,
+   "jp": "なまえ",
+   "read": "나마에",
+   "ko": "이름"
+  },
+  {
+   "day": 15,
+   "jp": "あの",
+   "read": "아노",
+   "ko": "저, 저기"
+  },
+  {
+   "day": 15,
+   "jp": "あれ",
+   "read": "아레",
+   "ko": "저것"
+  },
+  {
+   "day": 15,
+   "jp": "いつ",
+   "read": "이츠",
+   "ko": "언제"
+  },
+  {
+   "day": 15,
+   "jp": "どう",
+   "read": "도우",
+   "ko": "어떻게, 어때"
+  },
+  {
+   "day": 15,
+   "jp": "うみ",
+   "read": "우미",
+   "ko": "바다"
+  },
+  {
+   "day": 15,
+   "jp": "こども",
+   "read": "코도모",
+   "ko": "아이, 어린이"
+  },
+  {
+   "day": 15,
+   "jp": "みんな",
+   "read": "민나",
+   "ko": "모두, 다 같이"
+  },
+  {
+   "day": 15,
+   "jp": "おとな",
+   "read": "오토나",
+   "ko": "어른"
+  },
+  {
+   "day": 15,
+   "jp": "おとこ",
+   "read": "오토코",
+   "ko": "남자"
+  },
+  {
+   "day": 15,
+   "jp": "あさ",
+   "read": "아사",
+   "ko": "아침"
+  },
+  {
+   "day": 15,
+   "jp": "まいにち",
+   "read": "마이니치",
+   "ko": "매일"
+  },
+  {
+   "day": 15,
+   "jp": "みち",
+   "read": "미치",
+   "ko": "길"
+  },
+  {
+   "day": 15,
+   "jp": "たいせつ",
+   "read": "타이세츠",
+   "ko": "소중함, 중요함"
+  },
+  {
+   "day": 15,
+   "jp": "いみ",
+   "read": "이미",
+   "ko": "의미, 뜻"
+  },
+  {
+   "day": 15,
+   "jp": "もっと",
+   "read": "못토",
+   "ko": "더, 좀 더"
+  },
+  {
+   "day": 15,
+   "jp": "じぶん",
+   "read": "지분",
+   "ko": "자신, 자기"
+  },
+  {
+   "day": 15,
+   "jp": "あした",
+   "read": "아시타",
+   "ko": "내일"
+  },
+  {
+   "day": 15,
+   "jp": "ひとり",
+   "read": "히토리",
+   "ko": "혼자, 한 사람"
+  },
+  {
+   "day": 15,
+   "jp": "そば",
+   "read": "소바",
+   "ko": "곁 (가까이)"
+  },
+  {
+   "day": 15,
+   "jp": "となり",
+   "read": "토나리",
+   "ko": "옆, 바로 옆"
+  },
+  {
+   "day": 15,
+   "jp": "うえ",
+   "read": "우에",
+   "ko": "위"
+  },
+  {
+   "day": 15,
+   "jp": "さき",
+   "read": "사키",
+   "ko": "앞, 끝, 너머, 먼저"
+  },
+  {
+   "day": 15,
+   "jp": "つぎ",
+   "read": "츠기",
+   "ko": "다음"
+  },
+  {
+   "day": 15,
+   "jp": "いろ",
+   "read": "이로",
+   "ko": "색, 색깔"
+  },
+  {
+   "day": 15,
+   "jp": "あお",
+   "read": "아오",
+   "ko": "파랑, 파란색"
+  },
+  {
+   "day": 15,
+   "jp": "はる",
+   "read": "하루",
+   "ko": "봄"
+  },
+  {
+   "day": 15,
+   "jp": "ふゆ",
+   "read": "후유",
+   "ko": "겨울"
+  },
+  {
+   "day": 15,
+   "jp": "はじめて",
+   "read": "하지메테",
+   "ko": "처음, 처음으로"
+  },
+  {
+   "day": 15,
+   "jp": "はなし",
+   "read": "하나시",
+   "ko": "이야기"
+  },
+  {
+   "day": 15,
+   "jp": "もういちど",
+   "read": "모오이치도",
+   "ko": "다시 한 번"
+  },
+  {
+   "day": 15,
+   "jp": "いや",
+   "read": "이야",
+   "ko": "싫다, 싫어, 아니"
+  },
+  {
+   "day": 16,
+   "jp": "おちゃ",
+   "read": "오챠",
+   "ko": "차, 녹차"
+  },
+  {
+   "day": 16,
+   "jp": "でんしゃ",
+   "read": "덴샤",
+   "ko": "전철, 지하철"
+  },
+  {
+   "day": 16,
+   "jp": "しゃしん",
+   "read": "샤신",
+   "ko": "사진"
+  },
+  {
+   "day": 16,
+   "jp": "しゅみ",
+   "read": "슈미",
+   "ko": "취미"
+  },
+  {
+   "day": 16,
+   "jp": "しゃしんを とっても いいですか",
+   "read": "샤신오 톳테모 이이데스카",
+   "ko": "사진 찍어도 될까요"
+  },
+  {
+   "day": 16,
+   "jp": "とる",
+   "read": "토루",
+   "ko": "찍다 (사진 등)"
+  },
+  {
+   "day": 16,
+   "jp": "しゅみは なんですか",
+   "read": "슈미와 난데스카",
+   "ko": "취미가 뭐예요"
+  },
+  {
+   "day": 17,
+   "jp": "りょこう",
+   "read": "료코우",
+   "ko": "여행"
+  },
+  {
+   "day": 17,
+   "jp": "りょうり",
+   "read": "료우리",
+   "ko": "요리"
+  },
+  {
+   "day": 17,
+   "jp": "びょういん",
+   "read": "뵤우인",
+   "ko": "병원"
+  },
+  {
+   "day": 17,
+   "jp": "ぎゅうにゅう",
+   "read": "규우뉴우",
+   "ko": "우유"
+  },
+  {
+   "day": 17,
+   "jp": "にほんごが じょうずですね",
+   "read": "니혼고가 죠우즈데스네",
+   "ko": "일본어 잘하시네요"
+  },
+  {
+   "day": 17,
+   "jp": "まだまだです",
+   "read": "마다마다데스",
+   "ko": "아직 멀었어요"
+  },
+  {
+   "day": 17,
+   "jp": "じょうず",
+   "read": "죠우즈",
+   "ko": "잘함, 능숙함"
+  },
+  {
+   "day": 17,
+   "jp": "にほんご",
+   "read": "니혼고",
+   "ko": "일본어"
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "num": 1,
+   "jp": "はじめまして",
+   "title": "첫 인사 · 자기소개",
+   "icon": "👋",
+   "acc": "#ea580c",
+   "accbg": "#fff7ed",
+   "accbd": "#fed7aa",
+   "intro": "아침에 만나 이름을 묻고, 저녁에 다시 인사해요. 오늘 배운 인사만으로 하루가 열리고 닫혀요.",
+   "lines": [
+    {
+     "sep": "☀️ 아침 — 집 앞에서"
+    },
+    {
+     "who": "p",
+     "jp": "おはようございます！",
+     "read": "오하요오고자이마스!",
+     "ko": "좋은 아침이에요! (아침 인사)",
+     "hl": []
+    },
+    {
+     "who": "d",
+     "jp": "おはようございます！",
+     "read": "오하요오고자이마스!",
+     "ko": "좋은 아침이에요!",
+     "hl": []
+    },
+    {
+     "who": "p",
+     "jp": "わたしは 피클です。なまえは なんですか。",
+     "read": "와타시와 피클데스. 나마에와 난데스카.",
+     "ko": "저는 피클이에요. 이름이 뭐예요?",
+     "hl": [
+      "わたしは",
+      "なんですか"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "わたしは 담비です。",
+     "read": "와타시와 담비데스.",
+     "ko": "저는 담비예요.",
+     "hl": [
+      "わたしは"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "にほんごは すきですか。",
+     "read": "니혼고와 스키데스카.",
+     "ko": "일본어 좋아해요? (조사 は는 '와'로 읽어요)",
+     "hl": [
+      "は",
+      "すきですか"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "だいすきです！ えいがが だいすきです！",
+     "read": "다이스키데스! 에이가가 다이스키데스!",
+     "ko": "정말 좋아해요! 영화를 정말 좋아해요!",
+     "hl": [
+      "だいすきです",
+      "が"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "すごいですね！ いっしょに がんばって ください。",
+     "read": "스고이데스네! 잇쇼니 간밧테 쿠다사이.",
+     "ko": "대단하네요! 함께 힘내 주세요.",
+     "hl": [
+      "すごいですね",
+      "いっしょに",
+      "がんばって ください"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "ありがとうございます！ また あした！",
+     "read": "아리가토오고자이마스! 마타 아시타!",
+     "ko": "감사합니다! 내일 또 봐요!",
+     "hl": [
+      "また あした"
+     ]
+    },
+    {
+     "sep": "🌙 저녁 — 다시 만났어요"
+    },
+    {
+     "who": "p",
+     "jp": "こんばんは。",
+     "read": "곤방와.",
+     "ko": "안녕하세요. (저녁 인사)",
+     "hl": []
+    },
+    {
+     "who": "d",
+     "jp": "こんばんは！ きょうは ありがとうございます！",
+     "read": "곤방와! 쿄-와 아리가토오고자이마스!",
+     "ko": "안녕하세요! 오늘은 감사합니다!",
+     "hl": [
+      "こんばんは",
+      "きょうは"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "おやすみなさい！ また あした！",
+     "read": "오야스미나사이! 마타 아시타!",
+     "ko": "안녕히 주무세요! 내일 또 봐요!",
+     "hl": [
+      "おやすみなさい",
+      "また あした"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "おやすみなさい！",
+     "read": "오야스미나사이!",
+     "ko": "안녕히 주무세요!",
+     "hl": [
+      "おやすみなさい"
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "t": "① ~は ~です — 저는 ~예요",
+     "f": "A は B です",
+     "d": "「は」는 조사로 앞말 뒤에 붙어 '주제'를 알려 줘요. 소리는 '와'로 읽어요. 「です」를 붙이면 '~이에요/~입니다'라는 정중한 말이 돼요.",
+     "eg": [
+      {
+       "jp": "わたしは 담비です。",
+       "read": "와타시와 담비데스.",
+       "ko": "저는 담비예요.",
+       "hl": [
+        "わたしは",
+        "です"
+       ]
+      },
+      {
+       "jp": "わたしの なまえは 피클です。",
+       "read": "와타시노 나마에와 피클데스.",
+       "ko": "제 이름은 피클이에요.",
+       "hl": [
+        "わたしの",
+        "は",
+        "です"
+       ]
+      },
+      {
+       "jp": "きょうは やすみです。",
+       "read": "쿄-와 야스미데스.",
+       "ko": "오늘은 휴일이에요.",
+       "hl": [
+        "きょうは",
+        "です"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "② ~は なんですか — ~은 뭐예요?",
+     "f": "A は なんですか",
+     "d": "모르는 것을 물을 때 「なんですか」를 붙여요. 16일차에 배운 「しゅみは なんですか」(취미가 뭐예요?)와 똑같은 틀이라 이름·물건에도 그대로 쓸 수 있어요.",
+     "eg": [
+      {
+       "jp": "なまえは なんですか。",
+       "read": "나마에와 난데스카.",
+       "ko": "이름이 뭐예요?",
+       "hl": [
+        "なんですか"
+       ]
+      },
+      {
+       "jp": "しゅみは なんですか。",
+       "read": "슈미와 난데스카.",
+       "ko": "취미가 뭐예요?",
+       "hl": [
+        "なんですか"
+       ]
+      },
+      {
+       "jp": "それは なんですか。",
+       "read": "소레와 난데스카.",
+       "ko": "그건 뭐예요?",
+       "hl": [
+        "なんですか"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "③ 하루의 인사 — 아침·저녁·밤",
+     "f": "おはようございます · こんばんは · おやすみなさい",
+     "d": "시간대마다 쓰는 인사가 달라요. 헤어질 때는 「またね」「さようなら」, 고마울 때는 「ありがとうございます」, 미안할 때는 「すみません」「ごめんなさい」를 써요.",
+     "eg": [
+      {
+       "jp": "おはようございます！",
+       "read": "오하요오고자이마스!",
+       "ko": "좋은 아침이에요!",
+       "hl": [
+        "おはようございます"
+       ]
+      },
+      {
+       "jp": "こんばんは！",
+       "read": "곤방와!",
+       "ko": "안녕하세요! (저녁)",
+       "hl": [
+        "こんばんは"
+       ]
+      },
+      {
+       "jp": "おやすみなさい！",
+       "read": "오야스미나사이!",
+       "ko": "안녕히 주무세요!",
+       "hl": [
+        "おやすみなさい"
+       ]
+      },
+      {
+       "jp": "またね！",
+       "read": "마타네!",
+       "ko": "또 봐!",
+       "hl": [
+        "またね"
+       ]
+      }
+     ]
+    }
+   ],
+   "words": [
+    "わたし",
+    "なまえ",
+    "にほん",
+    "にほんご",
+    "ことば",
+    "ひと",
+    "ともだち",
+    "かぞく",
+    "こども",
+    "おとな",
+    "きみ",
+    "すき",
+    "すきです",
+    "だいすき",
+    "えいが",
+    "おんがく",
+    "おはようございます",
+    "おはよう",
+    "こんばんは",
+    "おやすみなさい",
+    "おやすみ",
+    "ありがとうございます",
+    "ありがとう",
+    "すみません",
+    "ごめんなさい",
+    "すごい",
+    "すごいです",
+    "すばらしい",
+    "すこし",
+    "まだ",
+    "また",
+    "あした",
+    "いっしょ",
+    "がんばって",
+    "またね",
+    "さようなら",
+    "はじめて",
+    "やすみ"
+   ],
+   "quiz": [
+    {
+     "id": "u1q1",
+     "type": "blank",
+     "q": "わたし___ なまえは 담비です。",
+     "options": [
+      "を",
+      "の",
+      "に"
+     ],
+     "why": "「の」는 '~의'. 「わたしの なまえ」= 제 이름.",
+     "a": 1
+    },
+    {
+     "id": "u1q2",
+     "type": "choice",
+     "q": "「おやすみなさい」의 뜻은?",
+     "options": [
+      "좋은 아침이에요",
+      "안녕히 주무세요",
+      "또 봐요"
+     ],
+     "why": "밤에 헤어질 때 하는 인사예요. 아침은 おはようございます.",
+     "a": 1
+    },
+    {
+     "id": "u1q3",
+     "type": "blank",
+     "q": "にほんご___ すきですか。",
+     "options": [
+      "が",
+      "を",
+      "の"
+     ],
+     "why": "「すき」「じょうず」 앞에는 「が」를 써요.",
+     "a": 0
+    },
+    {
+     "id": "u1q4",
+     "type": "type",
+     "q": "‘저는 피클이에요’를 일본어로 써 보세요.",
+     "accept": [
+      "わたしは 피클です",
+      "わたしは피클です"
+     ],
+     "read": "와타시와 피클데스",
+     "why": "わたし(저) + は + 이름 + です. 이름은 한국어로 써도 돼요."
+    },
+    {
+     "id": "u1q5",
+     "type": "choice",
+     "q": "아침에 만났을 때 하는 인사는?",
+     "options": [
+      "おやすみなさい",
+      "おはようございます",
+      "こんばんは"
+     ],
+     "why": "아침 인사는 おはようございます. こんばんは는 저녁, おやすみなさい는 밤 인사예요.",
+     "a": 1
+    },
+    {
+     "id": "u1q6",
+     "type": "blank",
+     "q": "なまえは ___ ですか。",
+     "options": [
+      "なん",
+      "どこ",
+      "だれ"
+     ],
+     "why": "「なんですか」= '뭐예요?'. どこ는 장소, だれ는 사람을 물어요.",
+     "a": 0
+    },
+    {
+     "id": "u1q7",
+     "type": "order",
+     "q": "‘함께 힘내 주세요’를 만들어 보세요.",
+     "pieces": [
+      "ください",
+      "がんばって",
+      "いっしょに"
+     ],
+     "ans": "いっしょに がんばって ください",
+     "why": "「いっしょに」+「がんばって ください」순서예요."
+    },
+    {
+     "id": "u1q8",
+     "type": "choice",
+     "q": "「また あした」의 뜻은?",
+     "options": [
+      "내일 또 봐",
+      "오늘 또 봐",
+      "어제 봤어"
+     ],
+     "why": "また(또) + あした(내일) = 내일 또 봐.",
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "num": 2,
+   "jp": "どこですか",
+   "title": "어디 · 누구 · 위치",
+   "icon": "🔍",
+   "acc": "#7c3aed",
+   "accbg": "#f5f3ff",
+   "accbd": "#ddd6fe",
+   "intro": "방에서 열쇠를 찾는 중이에요. 「どこ」「だれ」「これ·それ·あれ」와 위치 말하기로 물건을 찾아 봐요.",
+   "lines": [
+    {
+     "sep": "🧺 방에서 — 열쇠를 찾는 중"
+    },
+    {
+     "who": "d",
+     "jp": "すみません。わたしの かぎは どこですか。",
+     "read": "스미마센. 와타시노 카기와 도코데스카.",
+     "ko": "저기요. 제 열쇠 어디예요?",
+     "hl": [
+      "わたしの",
+      "どこですか"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "かぎですか。かばんの なかです。",
+     "read": "카기데스카. 카방노 나카데스.",
+     "ko": "열쇠요? 가방 안이에요.",
+     "hl": [
+      "かばんの なか"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "あの かばんですか。",
+     "read": "아노 카방데스카.",
+     "ko": "저 가방이에요?",
+     "hl": [
+      "あの"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "いや、あの かばんは ともだちの です。きみの かばんは いえの まえです。",
+     "read": "이야, 아노 카방와 토모다치노 데스. 키미노 카방와 이에노 마에데스.",
+     "ko": "아니요, 저 가방은 친구 거예요. 네 가방은 집 앞이에요.",
+     "hl": [
+      "いや",
+      "ともだちの",
+      "いえの まえ"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "いえの まえ… これですか。",
+     "read": "이에노 마에… 코레데스카.",
+     "ko": "집 앞… 이거예요?",
+     "hl": [
+      "これ"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "それは ほんです。",
+     "read": "소레와 혼데스.",
+     "ko": "그건 책이에요.",
+     "hl": [
+      "それ"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "ごめんなさい！ これですか。",
+     "read": "고멘나사이! 코레데스카.",
+     "ko": "죄송해요! 이거예요?",
+     "hl": [
+      "ごめんなさい"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "いや、それは ねこです。",
+     "read": "이야, 소레와 네코데스.",
+     "ko": "아니요, 그건 고양이예요.",
+     "hl": [
+      "それは"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "ねこですか！ すごいですね。",
+     "read": "네코데스카! 스고이데스네.",
+     "ko": "고양이요! 대단하네요.",
+     "hl": [
+      "すごいですね"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "きみの かぎは でんわの となりです。",
+     "read": "키미노 카기와 덴와노 토나리데스.",
+     "ko": "네 열쇠는 전화기 옆이에요.",
+     "hl": [
+      "でんわの となり"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "でんわの となり！ ありがとうございます！",
+     "read": "덴와노 토나리! 아리가토오고자이마스!",
+     "ko": "전화기 옆! 고마워요!",
+     "hl": [
+      "でんわの となり"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "ぜんぜん だいじょうぶです！",
+     "read": "젠젠 다이죠부데스!",
+     "ko": "전혀 괜찮아요!",
+     "hl": [
+      "ぜんぜん だいじょうぶ"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "またね！",
+     "read": "마타네!",
+     "ko": "또 봐!",
+     "hl": [
+      "またね"
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "t": "① これ · それ · あれ — 이거 · 그거 · 저거",
+     "f": "これ · それ · あれ · あの",
+     "d": "말하는 사람과의 거리로 나뉘어요. 「これ」는 내 가까이, 「それ」는 듣는 사람 가까이, 「あれ」는 둘 다에서 먼 것. 명사 앞에 붙일 때는 「あの」를 써요.",
+     "eg": [
+      {
+       "jp": "これは ほんです。",
+       "read": "코레와 혼데스.",
+       "ko": "이건 책이에요.",
+       "hl": [
+        "これ"
+       ]
+      },
+      {
+       "jp": "それは かばんです。",
+       "read": "소레와 카방데스.",
+       "ko": "그건 가방이에요.",
+       "hl": [
+        "それ"
+       ]
+      },
+      {
+       "jp": "あれは いえです。",
+       "read": "아레와 이에데스.",
+       "ko": "저건 집이에요.",
+       "hl": [
+        "あれ"
+       ]
+      },
+      {
+       "jp": "あの かばんは ともだちのです。",
+       "read": "아노 카방와 토모다치노데스.",
+       "ko": "저 가방은 친구 거예요.",
+       "hl": [
+        "あの",
+        "ともだちの"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "② どこですか · だれですか — 어디 · 누구",
+     "f": "A は どこ / だれ ですか",
+     "d": "「どこ」는 장소, 「だれ」는 사람을 물어요. 「だれの」라고 하면 '누구의'가 돼요.",
+     "eg": [
+      {
+       "jp": "かぎは どこですか。",
+       "read": "카기와 도코데스카.",
+       "ko": "열쇠는 어디예요?",
+       "hl": [
+        "どこですか"
+       ]
+      },
+      {
+       "jp": "あの ひとは だれですか。",
+       "read": "아노 히토와 다레데스카.",
+       "ko": "저 사람은 누구예요?",
+       "hl": [
+        "だれですか"
+       ]
+      },
+      {
+       "jp": "これは だれの かばんですか。",
+       "read": "코레와 다레노 카방데스카.",
+       "ko": "이건 누구 가방이에요?",
+       "hl": [
+        "だれの"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "③ ~の うえ · なか · まえ · となり · そば — 위치",
+     "f": "A の B",
+     "d": "「の」는 '~의'. 「かばんの なか」는 '가방의 안'이라는 뜻으로 위치를 말해요. うえ(위) · なか(안) · まえ(앞) · となり(옆) · そば(곁)를 붙이면 돼요.",
+     "eg": [
+      {
+       "jp": "ほんは でんわの そばです。",
+       "read": "혼와 덴와노 소바데스.",
+       "ko": "책은 전화기 곁에 있어요.",
+       "hl": [
+        "でんわの そば"
+       ]
+      },
+      {
+       "jp": "かぎは かばんの なかです。",
+       "read": "카기와 카방노 나카데스.",
+       "ko": "열쇠는 가방 안에 있어요.",
+       "hl": [
+        "かばんの なか"
+       ]
+      },
+      {
+       "jp": "ねこは いえの まえです。",
+       "read": "네코와 이에노 마에데스.",
+       "ko": "고양이는 집 앞에 있어요.",
+       "hl": [
+        "いえの まえ"
+       ]
+      },
+      {
+       "jp": "でんわは かばんの となりです。",
+       "read": "덴와와 카방노 토나리데스.",
+       "ko": "전화기는 가방 옆에 있어요.",
+       "hl": [
+        "かばんの となり"
+       ]
+      },
+      {
+       "jp": "ほしは そらの うえです。",
+       "read": "호시와 소라노 우에데스.",
+       "ko": "별은 하늘 위에 있어요.",
+       "hl": [
+        "そらの うえ"
+       ]
+      }
+     ]
+    }
+   ],
+   "words": [
+    "かぎ",
+    "かばん",
+    "でんわ",
+    "まど",
+    "へや",
+    "いえ",
+    "ねこ",
+    "いぬ",
+    "ほん",
+    "うえ",
+    "なか",
+    "まえ",
+    "となり",
+    "そば",
+    "さき",
+    "みち",
+    "いけ",
+    "かわ",
+    "もの",
+    "これ、ください",
+    "それ",
+    "あれ",
+    "あの",
+    "どこ",
+    "どこですか",
+    "だれ",
+    "だれですか",
+    "いくらですか",
+    "これがいい",
+    "しろ",
+    "おしろ",
+    "やま",
+    "うみ",
+    "そら",
+    "ほし"
+   ],
+   "quiz": [
+    {
+     "id": "u2q1",
+     "type": "blank",
+     "q": "かぎは でんわ___ となりです。",
+     "options": [
+      "の",
+      "が",
+      "を"
+     ],
+     "why": "A の B = A의 B. 「でんわの となり」= 전화기 옆.",
+     "a": 0
+    },
+    {
+     "id": "u2q2",
+     "type": "choice",
+     "q": "「だれの でんわですか」의 뜻은?",
+     "options": [
+      "몇 시예요?",
+      "누구 전화예요?",
+      "어디 전화예요?"
+     ],
+     "why": "だれの = 누구의. でんわ = 전화.",
+     "a": 1
+    },
+    {
+     "id": "u2q3",
+     "type": "blank",
+     "q": "かばんは ___ ですか。",
+     "options": [
+      "だれ",
+      "いくら",
+      "どこ"
+     ],
+     "why": "가방의 장소를 묻는 말이니 「どこ」를 써요.",
+     "a": 2
+    },
+    {
+     "id": "u2q4",
+     "type": "type",
+     "q": "‘가방 안이에요’를 일본어로 써 보세요.",
+     "accept": [
+      "かばんの なかです",
+      "かばんのなかです"
+     ],
+     "read": "카방노 나카데스",
+     "why": "かばん(가방) + の + なか(안) + です."
+    },
+    {
+     "id": "u2q5",
+     "type": "choice",
+     "q": "저기 멀리 있는 물건을 가리킬 때 쓰는 말은?",
+     "options": [
+      "それ",
+      "あれ",
+      "これ"
+     ],
+     "why": "あれ는 말하는 사람과 듣는 사람 모두에게서 먼 것.",
+     "a": 1
+    },
+    {
+     "id": "u2q6",
+     "type": "order",
+     "q": "‘전화기 옆’을 만들어 보세요.",
+     "pieces": [
+      "の",
+      "となり",
+      "でんわ"
+     ],
+     "ans": "でんわの となり",
+     "why": "「でんわの となり」순서로 붙여 써요."
+    },
+    {
+     "id": "u2q7",
+     "type": "blank",
+     "q": "あれは わたし___ ほんです。",
+     "options": [
+      "の",
+      "を",
+      "は"
+     ],
+     "why": "「わたしの ほん」= 내 책. 소유는 「の」.",
+     "a": 0
+    },
+    {
+     "id": "u2q8",
+     "type": "choice",
+     "q": "「まえ」의 뜻은?",
+     "options": [
+      "뒤",
+      "앞",
+      "위"
+     ],
+     "why": "まえ = 앞, うえ = 위. '뒤'는 아직 배우지 않았어요.",
+     "a": 1
+    },
+    {
+     "id": "u2q9",
+     "type": "choice",
+     "q": "「それは ほんです」의 뜻은?",
+     "options": [
+      "이건 책이에요",
+      "저건 책이에요",
+      "그건 책이에요"
+     ],
+     "why": "それ = 듣는 사람 가까이에 있는 것.",
+     "a": 2
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "num": 3,
+   "jp": "たべています",
+   "title": "음식 · ~て · ~てる",
+   "icon": "🍣",
+   "acc": "#059669",
+   "accbg": "#ecfdf5",
+   "accbd": "#a7f3d0",
+   "intro": "식당에서 점심을 먹어요. 「~て ください」로 부탁하고, 「~て います」로 지금 하는 일을 말해요.",
+   "lines": [
+    {
+     "sep": "🍣 식당에서 — 점심"
+    },
+    {
+     "who": "p",
+     "jp": "いただきます！",
+     "read": "이타다키마스!",
+     "ko": "잘 먹겠습니다!",
+     "hl": [
+      "いただきます"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "いただきます！",
+     "read": "이타다키마스!",
+     "ko": "잘 먹겠습니다!",
+     "hl": [
+      "いただきます"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "すしは とても おいしいですね。",
+     "read": "스시와 토테모 오이시이데스네.",
+     "ko": "초밥 정말 맛있네요.",
+     "hl": [
+      "とても",
+      "おいしいですね"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "わたしは すしを たべています。きみは？",
+     "read": "와타시와 스시오 타베테이마스. 키미와?",
+     "ko": "저는 초밥을 먹고 있어요. 너는?",
+     "hl": [
+      "を",
+      "たべています"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "わたしは にくの りょうりを たべています。",
+     "read": "와타시와 니쿠노 료우리오 타베테이마스.",
+     "ko": "저는 고기 요리를 먹고 있어요.",
+     "hl": [
+      "にくの りょうり",
+      "たべています"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "さけは すきですか。",
+     "read": "사케와 스키데스카.",
+     "ko": "연어 좋아해요?",
+     "hl": [
+      "は",
+      "すきですか"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "いや、さけは すこしです。おちゃが すきです。",
+     "read": "이야, 사케와 스코시데스. 오챠가 스키데스.",
+     "ko": "아니요, 연어는 조금이에요. 차를 좋아해요.",
+     "hl": [
+      "いや",
+      "が すき"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "おちゃですね。ちょっと まって ください。",
+     "read": "오챠데스네. 춋토 맛테 쿠다사이.",
+     "ko": "차요. 잠시만 기다려 주세요.",
+     "hl": [
+      "ちょっと まって ください"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "おねがいします！",
+     "read": "오네가이시마스!",
+     "ko": "부탁합니다!",
+     "hl": [
+      "おねがいします"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "おちゃです。",
+     "read": "오챠데스.",
+     "ko": "차예요.",
+     "hl": []
+    },
+    {
+     "who": "d",
+     "jp": "ありがとうございます！ とても おいしいです！ おなか いっぱいです。",
+     "read": "아리가토오고자이마스! 토테모 오이시이데스! 오나카 잇파이데스.",
+     "ko": "고마워요! 정말 맛있어요! 배불러요.",
+     "hl": [
+      "とても",
+      "おなか いっぱい"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "ごちそうさまでした！",
+     "read": "고치소오사마데시타!",
+     "ko": "잘 먹었습니다!",
+     "hl": [
+      "ごちそうさまでした"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "ごちそうさまでした！ またね！",
+     "read": "고치소오사마데시타! 마타네!",
+     "ko": "잘 먹었습니다! 또 봐!",
+     "hl": [
+      "ごちそうさまでした"
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "t": "① ~て ください — ~해 주세요",
+     "f": "たべる → たべて + ください / まつ → まって / とる → とって",
+     "d": "동사를 「~て」 모양으로 바꾸고 「ください」를 붙이면 '~해 주세요'라는 부탁이 돼요. 4일차에 배운 「ちょっと まって ください」가 바로 이 틀이에요.",
+     "eg": [
+      {
+       "jp": "ちょっと まって ください。",
+       "read": "춋토 맛테 쿠다사이.",
+       "ko": "잠시만 기다려 주세요.",
+       "hl": [
+        "まって ください"
+       ]
+      },
+      {
+       "jp": "すこし たべて ください。",
+       "read": "스코시 타베테 쿠다사이.",
+       "ko": "조금 먹어 주세요.",
+       "hl": [
+        "たべて ください"
+       ]
+      },
+      {
+       "jp": "もういちど おぼえて ください。",
+       "read": "모오이치도 오보에테 쿠다사이.",
+       "ko": "다시 한 번 외워 주세요.",
+       "hl": [
+        "おぼえて ください"
+       ]
+      },
+      {
+       "jp": "しゃしんを とって ください。",
+       "read": "샤신오 톳테 쿠다사이.",
+       "ko": "사진을 찍어 주세요.",
+       "hl": [
+        "とって ください"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "② ~て います (~てる) — ~하고 있어요",
+     "f": "たべて + います → たべています (회화: たべてる)",
+     "d": "지금 하는 중이거나 계속하고 있는 일을 말해요. 회화에서는 「たべてる」처럼 줄여 말해요.",
+     "eg": [
+      {
+       "jp": "わたしは すしを たべています。",
+       "read": "와타시와 스시오 타베테이마스.",
+       "ko": "저는 초밥을 먹고 있어요.",
+       "hl": [
+        "たべています"
+       ]
+      },
+      {
+       "jp": "ねこが あそんでいます。",
+       "read": "네코가 아손데이마스.",
+       "ko": "고양이가 놀고 있어요.",
+       "hl": [
+        "あそんでいます"
+       ]
+      },
+      {
+       "jp": "ことばを おぼえています。",
+       "read": "코토바오 오보에테이마스.",
+       "ko": "단어를 외우고 있어요.",
+       "hl": [
+        "おぼえています"
+       ]
+      },
+      {
+       "jp": "しゃしんを とっています。",
+       "read": "샤신오 톳테이마스.",
+       "ko": "사진을 찍고 있어요.",
+       "hl": [
+        "とっています"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "③ ~を ください · おねがいします — 주문하기",
+     "f": "A を ください / A おねがいします",
+     "d": "「を」는 동작의 대상이에요. 「すしを ください」는 '초밥을 주세요'. 물건 이름 뒤에 「おねがいします」를 붙여도 같은 뜻이 돼요.",
+     "eg": [
+      {
+       "jp": "すしを ください。",
+       "read": "스시오 쿠다사이.",
+       "ko": "초밥을 주세요.",
+       "hl": [
+        "を ください"
+       ]
+      },
+      {
+       "jp": "おちゃを ください。",
+       "read": "오챠오 쿠다사이.",
+       "ko": "차를 주세요.",
+       "hl": [
+        "を ください"
+       ]
+      },
+      {
+       "jp": "おみず おねがいします。",
+       "read": "오미즈 오네가이시마스.",
+       "ko": "물 좀 부탁드립니다.",
+       "hl": [
+        "おねがいします"
+       ]
+      },
+      {
+       "jp": "ぎゅうにゅうを ください。",
+       "read": "규우뉴우오 쿠다사이.",
+       "ko": "우유를 주세요.",
+       "hl": [
+        "を ください"
+       ]
+      }
+     ]
+    }
+   ],
+   "words": [
+    "すし",
+    "さけ",
+    "にく",
+    "りょうり",
+    "おちゃ",
+    "ぎゅうにゅう",
+    "みず",
+    "かき",
+    "たべる",
+    "あそぶ",
+    "おぼえる",
+    "おいしい",
+    "おいしいです",
+    "うまい",
+    "いただきます",
+    "ごちそうさまでした",
+    "おなか",
+    "おなか いっぱい",
+    "おみずおねがいします",
+    "すしをください",
+    "ちょっとまってください",
+    "ちょっとまって",
+    "おねがいします",
+    "おねがい",
+    "からだ",
+    "て",
+    "みみ",
+    "め",
+    "はな",
+    "すいた",
+    "すく",
+    "いっぱい"
+   ],
+   "quiz": [
+    {
+     "id": "u3q1",
+     "type": "blank",
+     "q": "ちょっと まっ___ ください。",
+     "options": [
+      "で",
+      "を",
+      "て"
+     ],
+     "why": "まつ → まって. 「まって ください」= 잠시만 기다려 주세요.",
+     "a": 2
+    },
+    {
+     "id": "u3q2",
+     "type": "choice",
+     "q": "「たべて います」의 뜻은?",
+     "options": [
+      "먹어 주세요",
+      "먹고 있어요",
+      "먹어도 돼요"
+     ],
+     "why": "~て います = ~하고 있어요. 회화에서는 たべてる.",
+     "a": 1
+    },
+    {
+     "id": "u3q3",
+     "type": "blank",
+     "q": "すし___ ください。",
+     "options": [
+      "が",
+      "を",
+      "に"
+     ],
+     "why": "동작의 대상에는 「を」. すしを ください = 초밥을 주세요.",
+     "a": 1
+    },
+    {
+     "id": "u3q4",
+     "type": "type",
+     "q": "‘물 좀 부탁드립니다’를 일본어로 써 보세요.",
+     "accept": [
+      "おみず おねがいします",
+      "おみずおねがいします"
+     ],
+     "read": "오미즈 오네가이시마스",
+     "why": "12일차에 배운 그대로, 「おみず おねがいします」."
+    },
+    {
+     "id": "u3q5",
+     "type": "order",
+     "q": "‘놀고 있어요’를 만들어 보세요.",
+     "pieces": [
+      "います",
+      "あそんで"
+     ],
+     "ans": "あそんで います",
+     "why": "あそぶ → あそんで + います."
+    },
+    {
+     "id": "u3q6",
+     "type": "choice",
+     "q": "식사 전에 하는 말은?",
+     "options": [
+      "ごちそうさまでした",
+      "おやすみなさい",
+      "いただきます"
+     ],
+     "why": "먹기 전 いただきます, 먹은 뒤 ごちそうさまでした.",
+     "a": 2
+    },
+    {
+     "id": "u3q7",
+     "type": "blank",
+     "q": "おちゃ___ ください。",
+     "options": [
+      "で",
+      "の",
+      "を"
+     ],
+     "why": "「おちゃを ください」= 차를 주세요.",
+     "a": 2
+    },
+    {
+     "id": "u3q8",
+     "type": "choice",
+     "q": "「さけ」의 뜻은?",
+     "options": [
+      "고기, 우유",
+      "술, 연어",
+      "물, 차"
+     ],
+     "why": "さけ는 술과 연어 두 뜻이 있어요. 물은 みず, 차는 おちゃ.",
+     "a": 1
+    },
+    {
+     "id": "u3q9",
+     "type": "type",
+     "q": "‘초밥을 주세요’를 일본어로 써 보세요.",
+     "accept": [
+      "すしを ください",
+      "すしをください"
+     ],
+     "read": "스시오 쿠다사이",
+     "why": "10일차에 배운 「すしを ください」."
+    },
+    {
+     "id": "u3q10",
+     "type": "choice",
+     "q": "「おなか いっぱいです」의 뜻은?",
+     "options": [
+      "목말라요",
+      "배고파요",
+      "배불러요"
+     ],
+     "why": "배부를 때 おなか いっぱい. 배고플 때는 「おなか すいた」.",
+     "a": 2
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "num": 4,
+   "jp": "りょこう",
+   "title": "여행 · ~てもいいですか · 칭찬",
+   "icon": "🌊",
+   "acc": "#db2777",
+   "accbg": "#fdf2f8",
+   "accbd": "#fbcfe8",
+   "intro": "바다로 여행을 왔어요. 허락을 구하고, 칭찬하고, 겸손하게 답해 봐요.",
+   "lines": [
+    {
+     "sep": "🌊 여행 — 바다에 도착"
+    },
+    {
+     "who": "d",
+     "jp": "きょうは りょこうです！",
+     "read": "쿄-와 료코우데스!",
+     "ko": "오늘은 여행이에요!",
+     "hl": [
+      "きょうは",
+      "りょこう"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "うみですか。やまですか。",
+     "read": "우미데스카. 야마데스카.",
+     "ko": "바다예요? 산이에요?",
+     "hl": [
+      "うみ",
+      "やま"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "うみです！ でんしゃの きっぷです。",
+     "read": "우미데스! 덴샤노 킷푸데스.",
+     "ko": "바다예요! 전철 표예요.",
+     "hl": [
+      "でんしゃの きっぷ"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "すごいですね。あおい うみですね。",
+     "read": "스고이데스네. 아오이 우미데스네.",
+     "ko": "대단하네요. 파란 바다네요.",
+     "hl": [
+      "すごいですね",
+      "あおい うみ"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "あおい そらです！ あの ふねですね。",
+     "read": "아오이 소라데스! 아노 후네데스네.",
+     "ko": "파란 하늘이에요! 저 배네요.",
+     "hl": [
+      "あおい そら",
+      "あの"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "しゃしんを とっても いいですか。",
+     "read": "샤신오 톳테모 이이데스카.",
+     "ko": "사진 찍어도 될까요?",
+     "hl": [
+      "しゃしんを",
+      "とっても いいですか"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "ぜんぜん だいじょうぶです！",
+     "read": "젠젠 다이죠부데스!",
+     "ko": "전혀 괜찮아요!",
+     "hl": [
+      "ぜんぜん だいじょうぶ"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "ありがとうございます！ ふねの しゃしんです ね。",
+     "read": "아리가토오고자이마스! 후네노 샤신데스네.",
+     "ko": "고마워요! 배 사진이네요.",
+     "hl": [
+      "ふねの しゃしん"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "にほんごが じょうずですね！",
+     "read": "니혼고가 죠우즈데스네!",
+     "ko": "일본어 잘하시네요!",
+     "hl": [
+      "にほんごが じょうずですね"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "まだまだです。まいにち ことばを おぼえています。",
+     "read": "마다마다데스. 마이니치 코토바오 오보에테이마스.",
+     "ko": "아직 멀었어요. 매일 단어를 외우고 있어요.",
+     "hl": [
+      "まだまだです",
+      "おぼえています"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "ほんとうですか。すばらしい！ いっしょに がんばって ください！",
+     "read": "혼토오데스카. 스바라시이! 잇쇼니 간밧테 쿠다사이!",
+     "ko": "정말이에요? 훌륭해요! 함께 힘내 주세요!",
+     "hl": [
+      "ほんとうですか",
+      "すばらしい",
+      "いっしょに",
+      "がんばって ください"
+     ]
+    },
+    {
+     "who": "p",
+     "jp": "ありがとうございます！ いっしょに りょこうですね！",
+     "read": "아리가토오고자이마스! 잇쇼니 료코우데스네!",
+     "ko": "고마워요! 함께 여행이네요!",
+     "hl": [
+      "いっしょに",
+      "りょこう"
+     ]
+    },
+    {
+     "who": "d",
+     "jp": "いっしょに りょこう！ すごいですね！ またね！",
+     "read": "잇쇼니 료코우! 스고이데스네! 마타네!",
+     "ko": "함께 여행! 대단하네요! 또 봐!",
+     "hl": [
+      "すごいですね",
+      "またね"
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "t": "① ~ても いいですか — ~해도 될까요?",
+     "f": "とる → とって + も いいですか",
+     "d": "허락을 구할 때 써요. 「しゃしんを とっても いいですか」는 '사진 찍어도 될까요?'라는 뜻이에요. 16일차에 배운 표현 그대로예요.",
+     "eg": [
+      {
+       "jp": "しゃしんを とっても いいですか。",
+       "read": "샤신오 톳테모 이이데스카.",
+       "ko": "사진 찍어도 될까요?",
+       "hl": [
+        "とっても いいですか"
+       ]
+      },
+      {
+       "jp": "あそんでも いいですか。",
+       "read": "아손데모 이이데스카.",
+       "ko": "놀아도 될까요?",
+       "hl": [
+        "あそんでも いいですか"
+       ]
+      },
+      {
+       "jp": "もういちど おぼえても いいですか。",
+       "read": "모오이치도 오보에테모 이이데스카.",
+       "ko": "다시 한 번 외워도 될까요?",
+       "hl": [
+        "おぼえても いいですか"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "② ~が すき · ~が じょうず — 좋아함과 칭찬",
+     "f": "A が すきです / A が じょうずですね",
+     "d": "좋아하는 것·잘하는 것 앞에는 「が」를 써요. 「にほんごが じょうずですね」는 '일본어 잘하시네요'라는 칭찬이에요.",
+     "eg": [
+      {
+       "jp": "にほんごが じょうずですね。",
+       "read": "니혼고가 죠우즈데스네.",
+       "ko": "일본어 잘하시네요.",
+       "hl": [
+        "にほんごが じょうずですね"
+       ]
+      },
+      {
+       "jp": "すしが すきです。",
+       "read": "스시가 스키데스.",
+       "ko": "초밥을 좋아해요.",
+       "hl": [
+        "すしが すき"
+       ]
+      },
+      {
+       "jp": "おんがくが だいすきです。",
+       "read": "온가쿠가 다이스키데스.",
+       "ko": "음악을 정말 좋아해요.",
+       "hl": [
+        "おんがくが だいすき"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "③ まだまだです — 겸손하게 답하기",
+     "f": "まだまだ です",
+     "d": "칭찬받았을 때 '아직 멀었어요'라고 겸손하게 답하는 말이에요. 「いや、まだまだです」처럼 써요.",
+     "eg": [
+      {
+       "jp": "まだまだです。",
+       "read": "마다마다데스.",
+       "ko": "아직 멀었어요. (칭찬받았을 때)",
+       "hl": [
+        "まだまだです"
+       ]
+      },
+      {
+       "jp": "いや、まだまだです。",
+       "read": "이야, 마다마다데스.",
+       "ko": "아니에요, 아직 멀었어요.",
+       "hl": [
+        "いや",
+        "まだまだです"
+       ]
+      },
+      {
+       "jp": "きょうは ありがとうございます。",
+       "read": "쿄-와 아리가토오고자이마스.",
+       "ko": "오늘은 감사합니다.",
+       "hl": [
+        "きょうは"
+       ]
+      }
+     ]
+    }
+   ],
+   "words": [
+    "りょこう",
+    "しゃしん",
+    "とる",
+    "でんしゃ",
+    "ちかてつ",
+    "きっぷ",
+    "ふね",
+    "くるま",
+    "びょういん",
+    "じょうず",
+    "しゃしんを とっても いいですか",
+    "にほんごが じょうずですね",
+    "まだまだです",
+    "ぜんぜんだいじょうぶ",
+    "まいにち",
+    "さんぽ",
+    "うた",
+    "はなし",
+    "じかん",
+    "きょう",
+    "あさ",
+    "よる",
+    "つき",
+    "えんぴつ"
+   ],
+   "quiz": [
+    {
+     "id": "u4q1",
+     "type": "blank",
+     "q": "しゃしんを とっ___ いいですか。",
+     "options": [
+      "ても",
+      "ては",
+      "てを"
+     ],
+     "why": "とる → とって + も いいですか = 찍어도 될까요?",
+     "a": 0
+    },
+    {
+     "id": "u4q2",
+     "type": "choice",
+     "q": "「とっても いいですか」의 뜻은?",
+     "options": [
+      "찍어도 될까요?",
+      "찍으면 안 돼요",
+      "찍어 주세요"
+     ],
+     "why": "~ても いいですか = ~해도 될까요?",
+     "a": 0
+    },
+    {
+     "id": "u4q3",
+     "type": "blank",
+     "q": "にほんご___ じょうずですね。",
+     "options": [
+      "が",
+      "の",
+      "を"
+     ],
+     "why": "じょうず·すき 앞에는 「が」.",
+     "a": 0
+    },
+    {
+     "id": "u4q4",
+     "type": "type",
+     "q": "‘사진 찍어도 될까요’를 일본어로 써 보세요.",
+     "accept": [
+      "しゃしんを とっても いいですか",
+      "しゃしんをとってもいいですか"
+     ],
+     "read": "샤신오 톳테모 이이데스카",
+     "why": "16일차에 배운 표현 그대로예요."
+    },
+    {
+     "id": "u4q5",
+     "type": "order",
+     "q": "‘아직 멀었어요’를 만들어 보세요.",
+     "pieces": [
+      "です",
+      "まだまだ"
+     ],
+     "ans": "まだまだ です",
+     "why": "겸손하게 답할 때 「まだまだです」."
+    },
+    {
+     "id": "u4q6",
+     "type": "choice",
+     "q": "칭찬받았을 때 겸손하게 답하는 말은?",
+     "options": [
+      "まだまだです",
+      "おなか いっぱいです",
+      "ぜんぜん だいじょうぶです"
+     ],
+     "why": "칭찬에는 「いや、まだまだです」.",
+     "a": 0
+    },
+    {
+     "id": "u4q7",
+     "type": "blank",
+     "q": "ぎゅうにゅう___ ください。",
+     "options": [
+      "が",
+      "を",
+      "の"
+     ],
+     "why": "「ぎゅうにゅうを ください」= 우유를 주세요.",
+     "a": 1
+    },
+    {
+     "id": "u4q8",
+     "type": "choice",
+     "q": "「でんしゃ」와 「ちかてつ」의 뜻으로 맞는 것은?",
+     "options": [
+      "전철과 배",
+      "둘 다 전철·지하철",
+      "자동차와 비행기"
+     ],
+     "why": "16일차에 둘 다 '전철·지하철'로 배웠어요. ふね는 배, くるま는 자동차.",
+     "a": 1
+    },
+    {
+     "id": "u4q9",
+     "type": "type",
+     "q": "‘일본어 잘하시네요’를 일본어로 써 보세요.",
+     "accept": [
+      "にほんごが じょうずですね",
+      "にほんごがじょうずですね"
+     ],
+     "read": "니혼고가 죠우즈데스네",
+     "why": "17일차에 배운 칭찬 표현이에요."
+    },
+    {
+     "id": "u4q10",
+     "type": "choice",
+     "q": "「りょこう」의 뜻은?",
+     "options": [
+      "여행",
+      "요리",
+      "병원"
+     ],
+     "why": "りょこう = 여행, りょうり = 요리, びょういん = 병원.",
+     "a": 0
+    }
+   ]
+  }
+ ]
+};
+
+/* ================= 저장 ================= */
+var KB_KEY = "dambi_jp_workbook_v1";
+var ST = { w: {}, q: {} };
+try {
+  var rawST = localStorage.getItem(KB_KEY);
+  if (rawST) { var o = JSON.parse(rawST); ST.w = o.w || {}; ST.q = o.q || {}; }
+} catch (e) {}
+function saveST(){ try { localStorage.setItem(KB_KEY, JSON.stringify(ST)); } catch (e) {} }
+
+/* 한글 발음 보이기 상태 — 기본은 숨김(OFF) */
+var READ_ON = false;
+try { READ_ON = localStorage.getItem("dambi_jp_wb_read") === "1"; } catch (e) { READ_ON = false; }
+function syncRead(){
+  document.body.classList.toggle("no-read", !READ_ON);
+  var bs = document.querySelectorAll("[data-read-toggle]");
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].classList.toggle("on", READ_ON);
+    bs[i].textContent = READ_ON ? "🙈 한글 발음 숨기기" : "👁 한글 발음 보기";
+    bs[i].setAttribute("aria-pressed", READ_ON ? "true" : "false");
+  }
+}
+function toggleRead(){
+  READ_ON = !READ_ON;
+  try { localStorage.setItem("dambi_jp_wb_read", READ_ON ? "1" : "0"); } catch (e) {}
+  syncRead();
+}
+
+var VOC = {};
+DATA.vocab.forEach(function (v) { VOC[v.jp] = v; });
+
+/* ================= 도우미 ================= */
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function norm(s){
+  return String(s == null ? "" : s).normalize("NFKC").toLowerCase()
+    .replace(/[\s\u3000.,!?~〜、。\u30FB「」『』？！…·:;'"()\[\]{}<>\/\-—–]/g, "")
+    .replace(/쵸/g, "춋").replace(/쯔/g, "츠");
+}
+function findUnit(id){ for (var i = 0; i < DATA.units.length; i++) if (DATA.units[i].id === id) return DATA.units[i]; return null; }
+
+/* ================= 음성 ================= */
+var voices = [], voiceWarned = false, toastTimer = null;
+function loadVoices(){
+  try { voices = (window.speechSynthesis && speechSynthesis.getVoices()) || []; } catch (e) { voices = []; }
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+}
+function toast(msg){
+  try {
+    var old = document.getElementById("toast");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var d = document.createElement("div");
+    d.id = "toast"; d.textContent = msg;
+    document.body.appendChild(d);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 6000);
+  } catch (e) {}
+}
+function speak(text, onend){
+  if (!text || !("speechSynthesis" in window)) { if (onend) onend(); return; }
+  try {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP"; u.rate = 0.82; u.pitch = 1;
+    if (!voices.length) loadVoices();
+    var ja = voices.filter(function (v) { return /^ja/i.test(v.lang || ""); });
+    if (ja.length) {
+      var pick = ja.filter(function (v) { return /Japan|Google|Kyoko|O-ren|Nanami|Haruka|Ayumi/i.test(v.name || ""); });
+      u.voice = pick[0] || ja[0];
+    } else if (voices.length && !voiceWarned) {
+      voiceWarned = true;
+      toast("폰에 일본어 음성이 없어 발음이 어색하게 들릴 수 있어요. 설정 → 언어 및 입력 → 텍스트 음성 변환에서 일본어를 내려받아 주세요.");
+    }
+    if (onend) u.onend = function () { onend(); };
+    speechSynthesis.speak(u);
+  } catch (e) { if (onend) onend(); }
+}
+var chain = null;
+function stopChain(){
+  if (chain) chain.cancelled = true;
+  chain = null;
+  try { speechSynthesis.cancel(); } catch (e) {}
+}
+function speakAll(texts){
+  stopChain();
+  var token = { cancelled: false };
+  chain = token;
+  var i = 0;
+  function next(){
+    if (token.cancelled || i >= texts.length) { if (chain === token) chain = null; return; }
+    speak(texts[i++], function () { setTimeout(next, 200); });
+  }
+  next();
+}
+
+/* ================= 하이라이트 ================= */
+function markHL(text, hls){
+  hls = hls || [];
+  var out = "", i = 0;
+  while (i < text.length) {
+    var best = -1, bl = 0;
+    for (var k = 0; k < hls.length; k++) {
+      var p = text.indexOf(hls[k], i);
+      if (p < 0) continue;
+      if (best < 0 || p < best || (p === best && hls[k].length > bl)) { best = p; bl = hls[k].length; }
+    }
+    if (best < 0) { out += esc(text.slice(i)); break; }
+    out += esc(text.slice(i, best)) + '<mark class="hl">' + esc(text.slice(best, best + bl)) + "</mark>";
+    i = best + bl;
+  }
+  return out;
+}
+function sayBtn(text){ return '<button class="say" type="button" data-say="' + esc(text) + '" aria-label="발음 듣기">🔊</button>'; }
+
+/* ================= 대화문 ================= */
+function linesHTML(u){
+  var h = "", n = 0;
+  u.lines.forEach(function (l) {
+    if (l.sep) { h += '<div class="sep">' + esc(l.sep) + "</div>"; return; }
+    n++;
+    var who = l.who === "p" ? "피클" : "담비";
+    h += '<div class="line ' + l.who + '">' +
+           '<div class="ava" title="' + who + '">' + (l.who === "p" ? "🥒" : "🐿️") + "</div>" +
+           '<div class="bub">' +
+             '<div class="who">' + who + "</div>" +
+             '<div class="jp">' + markHL(l.jp, l.hl) + sayBtn(l.jp) + "</div>" +
+             '<div class="aux"><span class="rd">' + esc(l.read) + '</span><span class="ko">' + esc(l.ko) + "</span></div>" +
+           "</div></div>";
+  });
+  return h;
+}
+
+/* ================= 문법 ================= */
+function grammarHTML(g){
+  var h = '<div class="gcard"><div class="gt">' + esc(g.t) + '</div>' +
+          '<div class="gf">' + esc(g.f) + '</div>' +
+          '<p class="gd">' + esc(g.d) + "</p><ul class=\"gex\">";
+  g.eg.forEach(function (e) {
+    h += "<li>" +
+           '<div class="jp">' + markHL(e.jp, e.hl) + sayBtn(e.jp) + "</div>" +
+           '<div class="aux"><span class="rd">' + esc(e.read) + '</span><span class="ko">' + esc(e.ko) + "</span></div>" +
+         "</li>";
+  });
+  return h + "</ul></div>";
+}
+
+/* ================= 단어 ================= */
+function wcardHTML(jp, showDay){
+  var v = VOC[jp];
+  if (!v) return "";
+  var on = ST.w[jp] ? " on" : "";
+  return '<div class="wcard' + on + '" data-word="' + esc(jp) + '" role="checkbox" tabindex="0" aria-checked="' + (on ? "true" : "false") + '">' +
+           '<span class="box">✓</span>' +
+           (showDay ? '<span class="daytag">' + v.day + "일차</span>" : "") +
+           '<span class="wjp">' + esc(v.jp) + "</span>" +
+           '<span class="wrd">' + esc(v.read) + "</span>" +
+           '<span class="wmn">' + esc(v.ko) + "</span>" +
+           '<button class="wsay" type="button" data-say="' + esc(v.jp) + '" aria-label="발음 듣기">🔊</button>' +
+         "</div>";
+}
+function wordsHTML(u){
+  return '<div class="wordgrid">' + u.words.map(function (w) { return wcardHTML(w, false); }).join("") + "</div>";
+}
+
+/* ================= 문제 ================= */
+function quizHTML(q, unit){
+  var typeName = { blank: "빈칸", choice: "객관식", type: "타자", order: "단어 조합" }[q.type];
+  var qtext;
+  if (q.type === "blank") {
+    qtext = '<span class="qjp">' + esc(q.q).replace(/___/g, '<span class="blank"></span>') + "</span>";
+  } else {
+    qtext = esc(q.q);
+  }
+  var h = '<div class="qcard" data-qid="' + q.id + '" style="--acc:' + unit.acc + ";--accbg:" + unit.accbg + ";--accbd:" + unit.accbd + '">' +
+          '<div class="qh"><span class="qn">Q' + q.id.replace(/[^0-9]/g, "") + '</span><span class="qt">' + typeName + "</span>" +
+          '<span class="done" data-done style="display:' + (ST.q[q.id] ? "inline" : "none") + '">✓ 맞혔어요</span></div>' +
+          '<p class="q">' + qtext + "</p>";
+
+  if (q.type === "choice" || q.type === "blank") {
+    h += '<div class="opts">';
+    q.options.forEach(function (o, i) {
+      h += '<button class="opt" type="button" data-opt="' + i + '"><span class="num">' + (i + 1) +
+           '</span><span class="ooo">' + esc(o) + "</span></button>";
+    });
+    h += "</div>";
+  } else if (q.type === "type") {
+    h += '<div class="field"><input id="in-' + q.id + '" type="text" autocomplete="off" autocorrect="off" ' +
+         'autocapitalize="off" spellcheck="false" lang="ja" placeholder="히라가나 또는 한국어 발음으로 입력">' +
+         '<button class="btn" type="button" data-act="check-type">확인</button></div>' +
+         '<p class="hint">일본어 키보드가 없어도 괜찮아요. ‘샤신오 톳테모 이이데스카’처럼 한국어 발음으로 써도 정답이에요.</p>';
+  } else if (q.type === "order") {
+    h += '<div class="build" data-build></div><div class="pieces" data-pieces>';
+    q.pieces.forEach(function (p, i) {
+      h += '<button class="pc" type="button" data-pc="' + i + '">' + esc(p) + "</button>";
+    });
+    h += '</div><div style="display:flex;gap:6px">' +
+         '<button class="btn" type="button" data-act="check-order">확인</button>' +
+         '<button class="btn ghost" type="button" data-act="reset-order">처음부터</button></div>';
+  }
+  h += '<div class="fb" data-fb style="display:none"></div></div>';
+  return h;
+}
+
+/* ================= 패널 ================= */
+function unitPanelHTML(u){
+  var h = '<section class="panel" id="' + u.id + '" data-unit="' + u.id + '" ' +
+          'style="--acc:' + u.acc + ";--accbg:" + u.accbg + ";--accbd:" + u.accbd + '">';
+  h += '<div class="uhead"><div class="uicon">' + u.icon + "</div><div>" +
+       "<h2>Unit " + u.num + " <span class=\"jp\">· " + esc(u.jp) + "</span></h2>" +
+       "<p>" + esc(u.title) + "</p></div>" +
+       '<button class="hidebtn" type="button" data-act="hide">🙈 뜻 가리기</button></div>';
+  h += '<p class="intro">' + esc(u.intro) + "</p>";
+
+  h += '<div class="steptitle" id="' + u.id + '-s1"><span class="n">STEP 1</span><h3>말풍선 대화문</h3>' +
+       '<button class="sayall" type="button" data-act="sayall" data-unit="' + u.id + '">▶ 전체 듣기</button></div>';
+  h += '<div class="chat">' + linesHTML(u) + "</div>";
+  h += '<div class="legend"><span><i></i>노란 표시 = 이번 단원 문법</span><span>🔊 = 문장별 발음</span></div>';
+
+  h += '<div class="steptitle" id="' + u.id + '-s2"><span class="n">STEP 2</span><h3>문법 포인트</h3></div>';
+  h += '<div>' + u.grammar.map(grammarHTML).join("") + "</div>";
+
+  h += '<div class="steptitle" id="' + u.id + '-s3"><span class="n">STEP 3</span><h3>단어 체크</h3>' +
+       '<span class="cnt" data-wcount="' + u.id + '"></span></div>';
+  h += wordsHTML(u);
+
+  h += '<div class="steptitle" id="' + u.id + '-s4"><span class="n">STEP 4</span><h3>연습 문제</h3>' +
+       '<span class="cnt" data-qcount="' + u.id + '"></span></div>';
+  h += '<div>' + u.quiz.map(function (q) { return quizHTML(q, u); }).join("") + "</div>";
+  return h + "</section>";
+}
+
+function vocabPanelHTML(){
+  var h = '<section class="panel" id="vocab" data-unit="vocab" style="--acc:#0f766e;--accbg:#ecfdf5;--accbd:#a7f3d0">';
+  h += '<div class="uhead"><div class="uicon">📚</div><div><h2>단어장 <span class="jp">· 1~17일차</span></h2>' +
+       "<p>179개 전체 — 체크하며 복습해요</p></div></div>";
+  h += '<p class="intro">처음 배운 날짜별로 모았어요. 단어를 누르면 체크, 🔊를 누르면 발음을 들려줘요. 체크는 단원 단어와 함께 저장돼요.</p>';
+  h += '<div class="vtools"><input id="vsearch" type="text" placeholder="🔎 뜻이나 발음으로 찾기 (예: 물, みず)" autocomplete="off"></div>';
+  h += '<div class="daychips" id="daychips"><button class="dchip on" data-vday="all">전체</button>';
+  for (var d = 1; d <= 17; d++) h += '<button class="dchip" data-vday="' + d + '">' + d + "일차</button>";
+  h += '</div><div id="vlist"></div></section>';
+  return h;
+}
+
+/* ================= 단어장 렌더 ================= */
+var VDAY = "all";
+function renderVocab(){
+  var q = "";
+  var inp = document.getElementById("vsearch");
+  if (inp) q = norm(inp.value);
+  var byDay = {};
+  DATA.vocab.forEach(function (v) {
+    if (VDAY !== "all" && String(v.day) !== String(VDAY)) return;
+    if (q && norm(v.jp) !== q && norm(v.read).indexOf(q) < 0 && norm(v.ko).indexOf(q) < 0) {
+      if (!(norm(v.jp).indexOf(q) >= 0)) return;
+    }
+    byDay[v.day] = byDay[v.day] || [];
+    byDay[v.day].push(v);
+  });
+  var days = Object.keys(byDay).sort(function (a, b) { return a - b; });
+  var h = "";
+  if (!days.length) { h = '<div class="empty">찾는 단어가 없어요.</div>'; }
+  days.forEach(function (d) {
+    h += '<div class="dgroup"><h4>' + d + "일차 · " + byDay[d].length + "개</h4><div class=\"wordgrid\">";
+    byDay[d].forEach(function (v) { h += wcardHTML(v.jp, false); });
+    h += "</div></div>";
+  });
+  var box = document.getElementById("vlist");
+  if (box) box.innerHTML = h;
+}
+
+/* ================= 진행률 ================= */
+function countWords(list){ var n = 0; list.forEach(function (w) { if (ST.w[w]) n++; }); return n; }
+function updateProgress(){
+  var wc = 0;
+  Object.keys(ST.w).forEach(function (k) { if (VOC[k]) wc++; });
+  var qc = 0;
+  DATA.units.forEach(function (u) {
+    u.quiz.forEach(function (q) { if (ST.q[q.id]) qc++; });
+    var we = document.querySelector('[data-wcount="' + u.id + '"]');
+    if (we) we.textContent = countWords(u.words) + " / " + u.words.length;
+    var qe = document.querySelector('[data-qcount="' + u.id + '"]');
+    if (qe) qe.textContent = u.quiz.filter(function (q) { return ST.q[q.id]; }).length + " / " + u.quiz.length + " 맞힘";
+  });
+  var pq = document.getElementById("pq");
+  if (pq) pq.textContent = qc;
+  var pw = document.getElementById("pw");
+  if (pw) pw.textContent = wc;
+  var fill = document.getElementById("hfill");
+  if (fill) fill.style.width = Math.min(100, Math.round((wc / 179 * 60) + (qc / 37 * 40))) + "%";
+}
+
+/* ================= 탭 ================= */
+function showTab(id){
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("on", tabs[i].getAttribute("data-tab") === id);
+  var ps = document.querySelectorAll(".panel");
+  for (var j = 0; j < ps.length; j++) ps[j].classList.toggle("on", ps[j].id === id);
+  try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+}
+
+/* ================= 문제 채점 ================= */
+function fbOf(card){ return card.querySelector("[data-fb]"); }
+function showFb(card, ok, why){
+  var fb = fbOf(card);
+  if (!fb) return;
+  fb.style.display = "block";
+  fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = (ok ? "정답이에요! ✅" : "아쉬워요 😢") + '<span class="why">' + esc(why || "") + "</span>";
+}
+function markSolved(card){
+  ST.q[card.getAttribute("data-qid")] = 1;
+  saveST();
+  var d = card.querySelector("[data-done]");
+  if (d) d.style.display = "inline";
+  updateProgress();
+}
+function findQ(id){
+  for (var i = 0; i < DATA.units.length; i++) {
+    var u = DATA.units[i];
+    for (var j = 0; j < u.quiz.length; j++) if (u.quiz[j].id === id) return u.quiz[j];
+  }
+  return null;
+}
+var ORD = {};
+function answerChoice(card, idx){
+  var q = findQ(card.getAttribute("data-qid"));
+  var btns = card.querySelectorAll(".opt");
+  if (idx === q.a) {
+    btns[idx].classList.add("ok");
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+    showFb(card, true, q.why);
+    markSolved(card);
+  } else {
+    btns[idx].classList.add("no");
+    btns[idx].disabled = true;
+    showFb(card, false, "다시 골라 보세요. 힌트: " + (q.type === "blank" ? "빈칸에 들어갈 조사·말의 역할을 생각해 보세요." : "이번 단원 문법을 떠올려 보세요."));
+  }
+}
+function checkType(card){
+  var q = findQ(card.getAttribute("data-qid"));
+  var inp = card.querySelector("input");
+  if (!inp || !inp.value.trim()) { if (inp) inp.focus(); return; }
+  var val = norm(inp.value);
+  var ok = q.accept.some(function (x) { return norm(x) === val; });
+  if (!ok && q.read && norm(q.read) === val) ok = true;
+  if (ok) {
+    inp.disabled = true;
+    showFb(card, true, q.why + " (정답: " + q.accept[0] + ")");
+    markSolved(card);
+    speak(q.accept[0]);
+  } else {
+    var vals = q.accept.map(norm);
+    var close = vals.some(function (v) {
+      var a = v.replace(/です$/, ""), b = val.replace(/です$/, "");
+      return a === b;
+    });
+    showFb(card, false, close ? "거의 맞았어요! 정중한 말투 「です」를 붙여 보세요." : "아직이에요. 발음으로 써도 되니 다시 시도해 보세요.");
+  }
+}
+function renderOrder(card){
+  var q = findQ(card.getAttribute("data-qid"));
+  var picked = ORD[q.id] || [];
+  var build = card.querySelector("[data-build]");
+  var pieces = card.querySelector("[data-pieces]");
+  if (!build || !pieces) return;
+  build.innerHTML = picked.map(function (pi, k) {
+    return '<button class="pc in" type="button" data-unpc="' + k + '">' + esc(q.pieces[pi]) + "</button>";
+  }).join("");
+  var all = pieces.querySelectorAll("[data-pc]");
+  for (var i = 0; i < all.length; i++) {
+    all[i].classList.toggle("used", picked.indexOf(Number(all[i].getAttribute("data-pc"))) >= 0);
+  }
+}
+function checkOrder(card){
+  var q = findQ(card.getAttribute("data-qid"));
+  var picked = ORD[q.id] || [];
+  if (picked.length < q.pieces.length) { showFb(card, false, "남은 단어를 모두 눌러 문장을 완성해 주세요."); return; }
+  var made = picked.map(function (pi) { return q.pieces[pi]; }).join(" ");
+  if (norm(made) === norm(q.ans)) {
+    showFb(card, true, q.why);
+    markSolved(card);
+    speak(q.ans);
+  } else {
+    showFb(card, false, "순서가 조금 달라요. 「" + q.ans + "」가 되도록 다시 놓아 보세요.");
+  }
+}
+
+/* ================= 이벤트 ================= */
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  var rd = t.closest ? t.closest("[data-read-toggle]") : null;
+  if (rd) { toggleRead(); return; }
+
+  var say = t.closest ? t.closest("[data-say]") : null;
+  if (say) { stopChain(); speak(say.getAttribute("data-say")); return; }
+
+  var tab = t.closest ? t.closest("[data-tab]") : null;
+  if (tab) { showTab(tab.getAttribute("data-tab")); return; }
+
+  var wc = t.closest ? t.closest("[data-word]") : null;
+  if (wc && wc.classList.contains("wcard")) {
+    var jp = wc.getAttribute("data-word");
+    if (ST.w[jp]) delete ST.w[jp]; else ST.w[jp] = 1;
+    saveST();
+    var all = document.querySelectorAll("[data-word]");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].getAttribute("data-word") === jp) {
+        all[i].classList.toggle("on", !!ST.w[jp]);
+        all[i].setAttribute("aria-checked", ST.w[jp] ? "true" : "false");
+      }
+    }
+    updateProgress();
+    return;
+  }
+
+  var dch = t.closest ? t.closest("[data-vday]") : null;
+  if (dch) {
+    VDAY = dch.getAttribute("data-vday");
+    var chips = document.querySelectorAll(".dchip");
+    for (var c = 0; c < chips.length; c++) chips[c].classList.toggle("on", chips[c] === dch);
+    renderVocab();
+    return;
+  }
+
+  var opt = t.closest ? t.closest("[data-opt]") : null;
+  if (opt && !opt.disabled) {
+    var card = opt.closest(".qcard");
+    if (card) answerChoice(card, Number(opt.getAttribute("data-opt")));
+    return;
+  }
+
+  var pc = t.closest ? t.closest("[data-pc]") : null;
+  if (pc) {
+    var cardP = pc.closest(".qcard");
+    if (!cardP) return;
+    var qP = findQ(cardP.getAttribute("data-qid"));
+    ORD[qP.id] = ORD[qP.id] || [];
+    ORD[qP.id].push(Number(pc.getAttribute("data-pc")));
+    renderOrder(cardP);
+    return;
+  }
+  var un = t.closest ? t.closest("[data-unpc]") : null;
+  if (un) {
+    var cardU = un.closest(".qcard");
+    if (!cardU) return;
+    var qU = findQ(cardU.getAttribute("data-qid"));
+    ORD[qU.id] = ORD[qU.id] || [];
+    ORD[qU.id].splice(Number(un.getAttribute("data-unpc")), 1);
+    renderOrder(cardU);
+    return;
+  }
+
+  var act = t.closest ? t.closest("[data-act]") : null;
+  if (!act) return;
+  var a = act.getAttribute("data-act");
+  var host = act.closest(".qcard");
+
+  if (a === "sayall") {
+    var u = findUnit(act.getAttribute("data-unit"));
+    if (u) speakAll(u.lines.filter(function (l) { return l.jp; }).map(function (l) { return l.jp; }));
+  } else if (a === "hide") {
+    var panel = act.closest(".panel");
+    panel.classList.toggle("hide-ko");
+    var hid = panel.classList.contains("hide-ko");
+    act.textContent = hid ? "👀 뜻 보기" : "🙈 뜻 가리기";
+    var box = {};
+    try { box = JSON.parse(localStorage.getItem("dambi_jp_wb_hide") || "{}"); } catch (er) {}
+    box[panel.id] = hid ? 1 : 0;
+    try { localStorage.setItem("dambi_jp_wb_hide", JSON.stringify(box)); } catch (er) {}
+  } else if (a === "check-type" && host) {
+    checkType(host);
+  } else if (a === "check-order" && host) {
+    checkOrder(host);
+  } else if (a === "reset-order" && host) {
+    var qr = findQ(host.getAttribute("data-qid"));
+    ORD[qr.id] = [];
+    renderOrder(host);
+    var fb = fbOf(host); if (fb) fb.style.display = "none";
+  }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter") return;
+  var inp = e.target;
+  if (inp && inp.id && inp.id.indexOf("in-") === 0) {
+    var card = inp.closest(".qcard");
+    if (card) { e.preventDefault(); checkType(card); }
+  }
+});
+
+/* 입력 검색 */
+document.addEventListener("input", function (e) {
+  if (e.target && e.target.id === "vsearch") renderVocab();
+});
+
+/* 첫 터치에서 음성 잠금 해제 */
+function unlockSpeech(){
+  if (!("speechSynthesis" in window)) return;
+  try {
+    var u = new SpeechSynthesisUtterance(" ");
+    u.volume = 0; u.lang = "ja-JP";
+    speechSynthesis.speak(u);
+    speechSynthesis.cancel();
+  } catch (e) {}
+}
+document.addEventListener("pointerdown", function once() {
+  unlockSpeech();
+  document.removeEventListener("pointerdown", once);
+}, { once: true });
+
+/* ================= 부팅 ================= */
+(function boot(){
+  var tabs = document.getElementById("tabs");
+  var th = "";
+  DATA.units.forEach(function (u) {
+    th += '<button class="tab' + (u.num === 1 ? " on" : "") + '" type="button" data-tab="' + u.id + '">' +
+          u.icon + " Unit " + u.num + '<span class="tn">' + esc(u.jp) + "</span></button>";
+  });
+  th += '<button class="tab" type="button" data-tab="vocab">📚 단어장 <span class="tn">179</span></button>';
+  tabs.innerHTML = th;
+
+  var panels = document.getElementById("panels");
+  panels.innerHTML = DATA.units.map(unitPanelHTML).join("") + vocabPanelHTML();
+  panels.firstChild.classList.add("on");
+  syncRead();
+  renderVocab();
+  updateProgress();
+
+  /* 저장된 가리기 상태 복원 */
+  var box = {};
+  try { box = JSON.parse(localStorage.getItem("dambi_jp_wb_hide") || "{}"); } catch (e) {}
+  DATA.units.forEach(function (u) {
+    if (!box[u.id]) return;
+    var p = document.getElementById(u.id);
+    if (!p) return;
+    p.classList.add("hide-ko");
+    var b = p.querySelector('[data-act="hide"]');
+    if (b) b.textContent = "👀 뜻 보기";
+  });
+
+  var rb = document.getElementById("btnReset");
+  if (rb) rb.addEventListener("click", function () {
+    if (!confirm("단어 체크와 문제 기록을 모두 지울까요?")) return;
+    ST = { w: {}, q: {} };
+    saveST();
+    var all = document.querySelectorAll("[data-word]");
+    for (var i = 0; i < all.length; i++) { all[i].classList.remove("on"); all[i].setAttribute("aria-checked", "false"); }
+    var dones = document.querySelectorAll("[data-done]");
+    for (var j = 0; j < dones.length; j++) dones[j].style.display = "none";
+    var fbs = document.querySelectorAll("[data-fb]");
+    for (var k = 0; k < fbs.length; k++) fbs[k].style.display = "none";
+    var opts = document.querySelectorAll(".opt");
+    for (var m = 0; m < opts.length; m++) { opts[m].classList.remove("ok", "no"); opts[m].disabled = false; }
+    var inps = document.querySelectorAll(".field input");
+    for (var n = 0; n < inps.length; n++) { inps[n].disabled = false; inps[n].value = ""; }
+    ORD = {};
+    var cards = document.querySelectorAll(".qcard");
+    for (var p2 = 0; p2 < cards.length; p2++) renderOrder(cards[p2]);
+    updateProgress();
+    toast("기록을 지웠어요. 새로 시작해요!");
+  });
+})();
+</script>
+</body>
+</html>
