@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8f0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="조사 퀴즈">
+<title>담비의 조사 퀴즈 · 22개 조사</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c3aed'/%3E%3Ctext x='50' y='72' font-size='56' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%81%AF%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100dvh;color:#1f2937;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:#fff8f0;
+    background-image:
+      radial-gradient(900px 520px at 8% -8%, #ffe6c2 0%, rgba(255,230,194,0) 62%),
+      radial-gradient(760px 460px at 104% 2%, #e7e1ff 0%, rgba(231,225,255,0) 58%);
+    background-attachment:fixed;
+    line-height:1.5;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:14px 15px calc(30px + env(safe-area-inset-bottom))}
+  .jp{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP","Apple SD Gothic Neo",sans-serif}
+
+  /* header */
+  .top{text-align:center;padding:4px 0 6px}
+  .brand{display:inline-block;font-size:11.5px;font-weight:900;color:#6d28d9;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:999px;padding:4px 11px;letter-spacing:.2px}
+  .top h1{
+    margin:9px 0 4px;font-size:24px;letter-spacing:-.6px;font-weight:900;
+    background:linear-gradient(92deg,#ea580c 0%,#db2777 55%,#7c3aed 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .top .sub{margin:0;font-size:12.5px;color:#9a7b63;font-weight:700}
+  .top .sub b{color:#ea580c}
+  .pills{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:11px 0 4px}
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1.5px solid #efe3d4;
+    background:#fff;color:#8a7561;font-family:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;
+  }
+  .pill:hover{border-color:#fdba74;color:#c2410c}
+  .pill.acc{background:linear-gradient(180deg,#fb923c,#ea580c);border-color:#ea580c;color:#fff;box-shadow:0 6px 14px -8px rgba(234,88,12,.8)}
+  .readbtn{
+    display:inline-flex;align-items:center;gap:4px;border:none;border-radius:999px;
+    padding:8px 12px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;line-height:1.2;
+    background:linear-gradient(180deg,#fde68a,#fbbf24);color:#7c2d12;
+    box-shadow:0 4px 10px -6px rgba(180,83,9,.75);white-space:nowrap;transition:.15s;
+  }
+  .readbtn.on{background:#1f2937;color:#fde68a;box-shadow:none}
+  .readbtn:active{transform:scale(.97)}
+  .readnote{font-size:10.5px;font-weight:700;color:#b39c85;text-align:center;margin:3px 0 0}
+  .no-read .pron{display:none !important}
+
+  /* category chips */
+  .cats{display:flex;gap:7px;overflow-x:auto;padding:4px 1px 6px;margin:2px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cats::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;padding:8px 13px;border-radius:999px;border:1.5px solid #f2e4d3;background:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:800;color:#8a7561;cursor:pointer;transition:.15s;
+  }
+  .chip.on{background:#7c3aed;border-color:#7c3aed;color:#fff;box-shadow:0 5px 12px rgba(124,58,237,.28)}
+  @media (min-width:560px){
+    .cats{flex-wrap:wrap;overflow:visible;gap:6px}
+  }
+
+  .opts{display:flex;gap:7px;align-items:center;margin:6px 0 12px;flex-wrap:wrap}
+  .opt{
+    display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+    border:1.5px solid #efe3d4;background:#fff;font-family:inherit;font-size:12px;font-weight:800;
+    color:#8a7561;cursor:pointer;transition:.15s;
+  }
+  .opt.on{border-color:#a78bfa;background:#f5f3ff;color:#6d28d9}
+  .opt .dot{width:7px;height:7px;border-radius:50%;background:#e3d6c6}
+  .opt.on .dot{background:#7c3aed}
+  .opt.mini{margin-left:auto;border:none;background:transparent;color:#b9a492;font-weight:700;padding:7px 2px;text-decoration:underline;text-underline-offset:2px}
+
+  /* stats */
+  .stats{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#a08a75;font-weight:700;margin-bottom:6px}
+  .stats b{font-size:14px}
+  .stats .ok b{color:#059669}
+  .stats .no b{color:#e11d48}
+  .bar{height:6px;border-radius:99px;background:#f3e7d9;overflow:hidden;margin-bottom:12px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fb923c,#7c3aed);transition:width .25s}
+
+  /* card */
+  .card{
+    background:#fff;border-radius:26px;padding:18px 16px 16px;min-height:420px;
+    display:flex;flex-direction:column;box-shadow:0 14px 36px -18px rgba(146,86,30,.38),0 2px 6px rgba(146,86,30,.06);
+    border:1px solid #fff;
+  }
+  .meta{display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:800;color:#6d28d9;background:#f5f3ff;border-radius:999px;padding:4px 10px}
+  .badge.g{color:#c2410c;background:#fff1e6}
+  .qline{text-align:center;font-size:12.5px;font-weight:800;color:#a1907e;margin:0 0 10px}
+
+  .qsent{
+    text-align:center;font-weight:900;color:#1c1917;letter-spacing:-.5px;line-height:1.85;
+    font-size:clamp(20px,5.9vw,28px);word-break:keep-all;overflow-wrap:anywhere;margin:2px 0 8px;
+  }
+  .qsent .blank{
+    display:inline-block;min-width:2.4em;padding:0 7px;margin:0 1px;border-radius:8px;
+    border-bottom:3px dashed #fbbf24;background:#fffbeb;color:#b45309;
+  }
+  .qsent .blank.fill{background:#ecfdf5;border-bottom-color:#34d399;color:#047857}
+  .qsent .blank.fill.no{background:#fff1f2;border-bottom-color:#fb7185;color:#be123c}
+
+  .ko{text-align:center;font-size:14px;font-weight:800;color:#7c6a58;margin:0 0 4px}
+  .pron{text-align:center;font-size:12.5px;font-weight:800;color:#a58f7b;margin:0 0 6px}
+  .hint{text-align:center;font-size:11px;font-weight:700;color:#c0ab96;margin:0 0 10px}
+
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 0}
+  .choice{
+    font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",serif;font-size:23px;font-weight:900;
+    padding:15px 8px;border-radius:16px;border:2px solid #efe3d4;background:#fffdfa;color:#3f3226;
+    cursor:pointer;transition:.12s;letter-spacing:0;
+  }
+  .choice:active{transform:scale(.97)}
+  .choice.on-ok{background:#ecfdf5;border-color:#34d399;color:#047857}
+  .choice.on-no{background:#fff1f2;border-color:#fb7185;color:#be123c}
+  .choice.dim{opacity:.45}
+
+  .fb{margin:12px 0 2px;padding:12px 13px;border-radius:16px;animation:pop .16s ease-out}
+  .fb.ok{background:linear-gradient(180deg,#f0fdf4,#ecfdf5);border:1.5px solid #bbf7d0}
+  .fb.no{background:linear-gradient(180deg,#fff7f7,#fff1f2);border:1.5px solid #fecdd3}
+  @keyframes pop{from{opacity:.35;transform:scale(.98)}to{opacity:1;transform:none}}
+  .fb .head{font-size:14px;font-weight:900;margin:0 0 4px}
+  .fb.ok .head{color:#047857}
+  .fb.no .head{color:#be123c}
+  .fb .body{font-size:12.5px;font-weight:700;color:#6b5a49;line-height:1.6;margin:0}
+  .fb .body b{color:#b45309}
+  .fb .pmean{display:inline-block;margin-left:2px;font-size:11.5px;font-weight:800;color:#6d28d9;background:#f5f3ff;border-radius:7px;padding:2px 7px}
+
+  .btn{
+    font-family:inherit;border:none;border-radius:15px;padding:14px 16px;font-size:15px;font-weight:900;
+    cursor:pointer;transition:transform .1s;width:100%;
+  }
+  .btn:active{transform:scale(.975)}
+  .btn.primary{background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;box-shadow:0 8px 18px -8px rgba(234,88,12,.75)}
+  .btn.ghost{background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa;font-size:13.5px;padding:11px 12px}
+  .btn.speak{background:#eef2ff;color:#4338ca;border:1.5px solid #c7d2fe;font-size:13.5px;padding:11px 12px}
+  .stack{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+  /* summary */
+  .sum{text-align:center;display:flex;flex-direction:column;height:100%}
+  .sum .emoji{font-size:44px;line-height:1}
+  .sum h2{margin:8px 0 2px;font-size:22px;letter-spacing:-.5px}
+  .sum .score{font-size:40px;font-weight:900;color:#7c3aed;line-height:1.1;margin:8px 0 2px}
+  .sum .score small{font-size:15px;color:#a08a75;font-weight:800}
+  .sum .caption{font-size:12.5px;color:#a08a75;font-weight:700;margin:0 0 12px}
+  .missed{text-align:left;background:#fffaf3;border:1px dashed #f3dcbe;border-radius:16px;padding:11px 12px;margin-bottom:12px;max-height:170px;overflow:auto}
+  .missed h3{margin:0 0 6px;font-size:12px;color:#b45309;font-weight:900}
+  .missed ul{margin:0;padding-left:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .missed li{font-size:12.5px;font-weight:800;color:#7c5a3c;background:#fff;border:1px solid #f5e7d4;border-radius:9px;padding:4px 8px}
+  .missed li span{color:#b9a08a;font-weight:700;font-size:11px}
+  .empty{text-align:center;margin:auto 0}
+  .empty .emoji{font-size:46px}
+  .empty p{font-size:14px;font-weight:800;color:#8a7561;line-height:1.6;margin:10px 0 14px}
+
+  /* reference */
+  .ref{margin:16px 0 0;background:#fff;border:1px solid #fff;border-radius:22px;box-shadow:0 10px 26px -20px rgba(146,86,30,.5);overflow:hidden}
+  .refhead{
+    width:100%;display:flex;align-items:center;gap:8px;padding:14px 15px;border:none;background:#fff;
+    font-family:inherit;font-size:13.5px;font-weight:900;color:#6d28d9;cursor:pointer;text-align:left;
+  }
+  .refhead .chev{margin-left:auto;color:#c6b09b;font-size:12px}
+  .refbody{display:none;padding:0 12px 14px}
+  .refbody.on{display:block}
+  .ptab{width:100%;border-collapse:collapse;font-size:12px}
+  .ptab th{
+    text-align:left;font-size:10.5px;color:#b09a84;font-weight:900;letter-spacing:.3px;
+    padding:6px 6px;border-bottom:1.5px solid #f4e6d5;
+  }
+  .ptab td{padding:8px 6px;border-bottom:1px solid #f8efe4;vertical-align:top;font-weight:700;color:#5c4e42}
+  .ptab td.p{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",serif;font-size:13.5px;font-weight:900;color:#6d28d9;white-space:nowrap}
+  .ptab td.e{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",serif;font-size:12.5px;font-weight:800;color:#3f3226;line-height:1.5}
+  .ptab td.e span{display:block;font-family:inherit;font-size:11px;color:#a58f7b;font-weight:700}
+  .pairs{display:grid;gap:8px;margin:12px 0 2px}
+  .pair{background:#fffaf3;border:1px solid #f5e7d4;border-radius:14px;padding:10px 12px}
+  .pair h4{margin:0 0 3px;font-size:12px;font-weight:900;color:#b45309}
+  .pair p{margin:0;font-size:11.5px;font-weight:700;color:#6b5a49;line-height:1.55}
+  .pair p b{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",serif;color:#6d28d9}
+
+  footer{text-align:center;font-size:11px;color:#c2ae9b;font-weight:700;padding:18px 0 2px;line-height:1.7}
+  footer a{color:#ea580c;text-decoration:none;font-weight:800}
+  #toast{
+    position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
+    background:rgba(41,37,36,.94);color:#fff;border-radius:14px;padding:12px 14px;font-size:12.5px;
+    font-weight:700;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:pop .2s ease-out;
+  }
+</style>
+</head>
+<body class="no-read">
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">🧩 담비의 조사 퀴즈</div>
+    <h1>조사 22개 정리</h1>
+    <p class="sub">배운 단어 <b id="wcount">185</b>개만으로 만든 <b id="qcount">32</b>문제</p>
+    <div class="pills">
+      <a class="pill acc" href="index.html">← 단어 퀴즈로</a>
+      <a class="pill" href="workbook.html">📖 통합 학습지</a>
+      <button class="readbtn" type="button" id="btnRead">👁 발음 보기</button>
+    </div>
+    <p class="readnote">한글 발음은 기본으로 가려 둬요 · 필요할 때만 켜서 확인해요</p>
+  </header>
+
+  <nav class="cats" id="cats"></nav>
+
+  <div class="opts">
+    <button class="opt on" id="optShuffle"><span class="dot"></span>섞기</button>
+    <button class="opt" id="optReview"><span class="dot"></span>틀린 문제만</button>
+    <button class="opt mini" id="optReset">기록 지우기</button>
+  </div>
+
+  <div class="stats">
+    <span class="ok">정답 <b id="cCount">0</b></span>
+    <span class="no">오답 <b id="wCount">0</b></span>
+    <span id="pos">0 / 0</span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+
+  <section class="card" id="card"></section>
+
+  <section class="ref">
+    <button class="refhead" id="refHead" type="button">📋 22개 조사 한눈에 보기 <span class="chev" id="refChev">▾</span></button>
+    <div class="refbody" id="refBody">
+      <table class="ptab">
+        <thead><tr><th>조사</th><th>느낌</th><th>예문</th></tr></thead>
+        <tbody id="refRows"></tbody>
+      </table>
+      <div class="pairs">
+        <div class="pair">
+          <h4>に vs で — 있는 곳? 움직이는 곳?</h4>
+          <p><b>に</b>는 '있는 곳·도착점' — へや<b>に</b> ねこが います (방에 고양이가 있어요)<br>
+             <b>で</b>는 '움직이는 곳·수단' — へや<b>で</b> ねこが あそびます (방에서 고양이가 놀아요)</p>
+        </div>
+        <div class="pair">
+          <h4>だけ vs しか — 뒤에 부정이 오느냐</h4>
+          <p><b>だけ</b>는 긍정과 — ケーキ<b>だけ</b> たべます (케이크만 먹어요)<br>
+             <b>しか</b>는 부정과 — おちゃ<b>しか</b> のみません (차밖에 안 마셔요)</p>
+        </div>
+        <div class="pair">
+          <h4>と vs や — 전부냐, 예 몇 개냐</h4>
+          <p><b>と</b>는 둘 다(그걸로 전부) — ともだち<b>と</b> あそびます (친구와 놀아요)<br>
+             <b>や</b>는 예를 몇 개 — ケーキ<b>や</b> キウイが すきです (케이크나 키위를 좋아해요)</p>
+        </div>
+        <div class="pair">
+          <h4>は vs が — 화제냐, 새 정보냐</h4>
+          <p><b>は</b>는 이미 꺼낸 화제 — わたし<b>は</b> にほんごが すきです (저는 일본어를 좋아해요)<br>
+             <b>が</b>는 처음 알려 주는 주어 — へやに ねこ<b>が</b> います (방에 고양이가 있어요)<br>
+             그리고 すき·じょうず 앞은 언제나 <b>が</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    1~18일차 수업에서 배운 단어·표현만으로 만들었어요 · 한자 없이 히라가나·가타카나만<br>
+    발음은 폰의 일본어 음성으로 들려줘요 🔊 · <a href="index.html">단어 퀴즈</a> · <a href="workbook.html">통합 학습지</a>
+  </footer>
+</div>
+
+<script>
+/* =======================================================
+   담비의 조사 퀴즈 — 1~18일차 배운 185개 단어 + 익힌 활용만
+   ======================================================= */
+
+var CATS = [
+  { id:"all", label:"전체" },
+  { id:"basic", label:"기본 5개" },
+  { id:"place", label:"장소·함께·범위" },
+  { id:"degree", label:"비교·정도·한정" },
+  { id:"talk", label:"회화 연결·질문" }
+];
+
+/* 조사 하나하나의 느낌 — 오답 피드백과 요약표에 함께 쓴다 */
+var PMEAN = {
+  "は":"~은/는 · 화제를 꺼낼 때",
+  "が":"~이/가 · 주어, 새로 알려 주는 것",
+  "を":"~을/를 · 동작의 대상",
+  "の":"~의 · 명사와 명사를 잇기",
+  "も":"~도 · 같은 것 하나 더",
+  "に":"~에 · 있는 곳·도착점·시간",
+  "で":"~에서 / ~로 · 움직이는 곳·수단",
+  "へ":"~(으)로 · 방향",
+  "と":"~와/과 · 함께, 그리고 전부",
+  "や":"~나/~이나 · 예를 몇 개",
+  "から":"~부터 · 시작점",
+  "まで":"~까지 · 끝점",
+  "より":"~보다 · 비교",
+  "くらい":"~정도 · 어림",
+  "だけ":"~만 · 그것만",
+  "しか":"~밖에 · 뒤에 부정",
+  "か":"~까? · 물음",
+  "でも":"~라도 · 가볍게 권하기",
+  "とか":"~라든가 · 예를 늘어놓기",
+  "など":"~등 · 예를 들고 나머지도",
+  "ので":"~해서/때문에 · 이유",
+  "のに":"~인데도 · 반대 결과"
+};
+
+/* cat, jp(___가 빈칸), ko(해석), read(한글 발음), opts(4지선다), a(정답 인덱스), why(핵심 해설), w(오답별 한마디) */
+var QS = [
+  { id:"p01", cat:"basic", jp:"わたし ___ にほんごが すきです。", ko:"저는 일본어를 좋아해요",
+    read:"와타시와 니혼고가 스키데스", opts:["は","が","を","に"], a:0,
+    why:"「は」는 앞말을 화제로 올려요. 'わたしは' = 저는(말하자면). 뒤에서 にほんごが すきです라고 설명해요.",
+    w:{"が":"'わたしが'로 하면 '저(가)'를 새 정보로 강조하는 말이라 '저는'과 느낌이 달라요.",
+       "を":"'わたしを'는 '저를'이라 목적어가 돼요. 화제 자리에는 못 와요.",
+       "に":"'わたしに'는 '저에게'라 방향·대상이 돼요."} },
+
+  { id:"p02", cat:"basic", jp:"わたしは にほんご ___ すきです。", ko:"저는 일본어를 좋아해요",
+    read:"와타시와 니혼고가 스키데스", opts:["を","が","は","の"], a:1,
+    why:"좋아하는 대상은 「が」로 표시해요 — にほんごが すきです. すき·じょうず 앞은 거의 が예요.",
+    w:{"を":"'にほんごを すきです'는 일본어에서 안 써요. すき 앞은 が예요.",
+       "は":"'にほんごは すきです'는 '일본어는 (다른 건 몰라도) 좋아해요'라는 대조 느낌이에요.",
+       "の":"'にほんごの すきです'는 말이 안 돼요. の는 명사와 명사를 이어요."} },
+
+  { id:"p03", cat:"basic", jp:"へやに いぬ ___ います。", ko:"방에 강아지가 있어요",
+    read:"헤야니 이누가 이마스", opts:["が","を","は","で"], a:0,
+    why:"새로 알려 주는 주어에는 「が」 — 방 안에 '강아지가' 있다고 처음 말할 때예요.",
+    w:{"を":"います 앞에는 を를 안 써요. を는 동작의 대상이에요.",
+       "は":"'いぬは います'는 '강아지는 (다른 건 몰라도) 있어요'라는 대조예요.",
+       "で":"で는 '~에서/~로'라 주어 자리에는 못 와요."} },
+
+  { id:"p04", cat:"basic", jp:"きょう ___ やすみです。", ko:"오늘은 휴일이에요",
+    read:"쿄-와 야스미데스", opts:["が","は","に","を"], a:1,
+    why:"오늘을 화제로 올려요 — きょうは やすみです = 오늘은 휴일이에요.",
+    w:{"が":"'きょうが やすみです'는 '휴일인 건 오늘!'처럼 오늘을 강조하는 말이라 '오늘은'과 달라요.",
+       "に":"'きょうに'는 안 써요. きょう·あした 같은 말에는 に를 붙이지 않아요.",
+       "を":"を는 목적어 자리예요. 'きょうを'는 안 돼요."} },
+
+  { id:"p05", cat:"basic", jp:"おちゃ ___ のみます。", ko:"차를 마셔요",
+    read:"오챠오 노미마스", opts:["を","が","に","は"], a:0,
+    why:"동작의 대상은 「を」 — のみます(마시다)의 대상이 차예요.",
+    w:{"が":"'おちゃが のみます'는 '차가 마셔요'가 돼요. 마시는 사람은 따로 있고 대상은 を예요.",
+       "に":"に는 '~에' 방향·시간이라 마시는 대상에는 안 써요.",
+       "は":"'おちゃは のみます'는 '차는 마셔요'라 다른 것과 대조하는 느낌이에요."} },
+
+  { id:"p06", cat:"basic", jp:"ケーキ ___ ください。", ko:"케이크를 주세요",
+    read:"케-키오 쿠다사이", opts:["が","を","に","と"], a:1,
+    why:"ください(주세요) 앞에는 「を」 — 무엇을 주는지 대상을 표시해요.",
+    w:{"が":"'ケーキが ください'는 안 써요. 주는 대상은 を예요.",
+       "に":"に를 쓰면 '케이크에게'가 돼요.",
+       "と":"と는 '~와/과'라 주세요 앞에 안 와요."} },
+
+  { id:"p07", cat:"basic", jp:"これは わたし ___ ほんです。", ko:"이건 제 책이에요",
+    read:"코레와 와타시노 혼데스", opts:["の","を","に","で"], a:0,
+    why:"「の」는 명사와 명사를 이어 '~의' — わたしの ほん = 내 책.",
+    w:{"を":"'わたしを ほんです'는 안 돼요. を는 동작의 대상이에요.",
+       "に":"'わたしに ほんです'도 안 돼요.",
+       "で":"'わたしで ほん'은 말이 안 돼요."} },
+
+  { id:"p08", cat:"basic", jp:"わたし ___ にほんごが すきです。", ko:"저도 일본어를 좋아해요",
+    read:"와타시모 니혼고가 스키데스", opts:["も","を","に","で"], a:0,
+    why:"「も」는 '도' — 앞에서 말한 것과 같은 것을 하나 더. 저'도' 좋아해요.",
+    w:{"を":"'わたしを'는 '저를'이 돼요.",
+       "に":"'わたしに'는 '저에게'가 돼요.",
+       "で":"'わたしで'는 '저로(서)'라 어색해요."} },
+
+  { id:"p09", cat:"place", jp:"あした にほん ___ いきます。", ko:"내일 일본에 가요",
+    read:"아시타 니혼니 이키마스", opts:["に","で","を","の"], a:0,
+    why:"いきます(가다)의 도착점은 「に」 — にほんに いきます = 일본에 가요.",
+    w:{"で":"で는 '~에서(움직이는 곳)'나 '수단'이라 도착점에는 に를 써요.",
+       "を":"を는 '~을/를' 목적어라 가는 곳에는 안 써요.",
+       "の":"の는 '~의'라 도착점 표시가 안 돼요."} },
+
+  { id:"p10", cat:"place", jp:"へや ___ ねこが います。", ko:"방에 고양이가 있어요",
+    read:"헤야니 네코가 이마스", opts:["で","に","を","へ"], a:1,
+    why:"います(있다) 앞의 장소는 「に」 — 방'에' 고양이가 있어요.",
+    w:{"で":"노는·먹는 동작의 장소는 で지만, '있는 곳'은 に예요.",
+       "を":"'へやを います'는 안 돼요. を는 목적어예요.",
+       "へ":"へ는 '~(으)로' 방향이라 います와 안 어울려요."} },
+
+  { id:"p11", cat:"place", jp:"でんしゃ ___ いきます。", ko:"전철로 가요",
+    read:"덴샤데 이키마스", opts:["で","に","を","の"], a:0,
+    why:"수단은 「で」 — でんしゃで = 전철로.",
+    w:{"に":"に를 쓰면 '전철에'가 되어 도착점처럼 들려요.",
+       "を":"'でんしゃを いきます'는 안 돼요. を는 목적어예요.",
+       "の":"の는 '~의'라 수단이 안 돼요."} },
+
+  { id:"p12", cat:"place", jp:"へや ___ ねこが あそびます。", ko:"방에서 고양이가 놀아요",
+    read:"헤야데 네코가 아소비마스", opts:["に","で","を","へ"], a:1,
+    why:"동작이 일어나는 장소는 「で」 — 방'에서' 고양이가 놀아요.",
+    w:{"に":"に를 쓰면 '방에'가 되어 '있다'는 느낌이에요. 노는 동작은 で예요.",
+       "を":"を는 목적어라 'へやを あそびます'는 안 돼요.",
+       "へ":"へ는 방향이라 동작 장소가 안 돼요."} },
+
+  { id:"p13", cat:"place", jp:"うみ ___ いきます。", ko:"바다로 가요",
+    read:"우미에 이키마스", opts:["へ","を","が","の"], a:0,
+    why:"「へ」는 '~쪽으로' 방향 — うみへ いきます = 바다로 가요. (に도 목적지로 쓸 수 있지만 へ는 방향을 강조해요.)",
+    w:{"を":"'うみを いきます'는 안 돼요. を는 목적어예요.",
+       "が":"'うみが いきます'는 '바다가 가요'가 돼요.",
+       "の":"'うみの いきます'는 말이 안 돼요."} },
+
+  { id:"p14", cat:"place", jp:"ともだち ___ あそびます。", ko:"친구와 놀아요",
+    read:"토모다치토 아소비마스", opts:["と","に","を","で"], a:0,
+    why:"「と」는 '~와/과' 함께 — ともだちと あそびます = 친구와 놀아요.",
+    w:{"に":"'ともだちに あそびます'는 '친구에게'라 어색해요.",
+       "を":"'ともだちを あそびます'는 안 돼요. を는 목적어예요.",
+       "で":"で는 '~에서/~로'라 함께를 못 나타내요."} },
+
+  { id:"p15", cat:"place", jp:"ケーキ ___ キウイが すきです。", ko:"케이크나 키위를 좋아해요",
+    read:"케-키야 키우이가 스키데스", opts:["や","と","を","に"], a:0,
+    why:"「や」는 예를 몇 개 들어 '~나 ~같은' — 전부가 아니라는 느낌이에요.",
+    w:{"と":"と는 '~와' 둘 다(그걸로 전부)라는 느낌이라 '나'와 달라요.",
+       "を":"を는 목적어라 '케이크를 키위가 좋아해요'가 돼요.",
+       "に":"に는 '~에'라 예시를 못 들어요."} },
+
+  { id:"p16", cat:"place", jp:"あさ ___ よるまで あそびます。", ko:"아침부터 밤까지 놀아요",
+    read:"아사카라 요루마데 아소비마스", opts:["から","まで","に","で"], a:0,
+    why:"「から」는 시작점 — 아침'부터'.",
+    w:{"まで":"まで는 끝점이라 'あさまで'로 하면 시작을 말할 수 없어요.",
+       "に":"'あさに'는 '아침에'라 기간의 시작이 안 돼요.",
+       "で":"で는 '~에서/~로'라 시작점이 안 돼요."} },
+
+  { id:"p17", cat:"place", jp:"あさから よる ___ あそびます。", ko:"아침부터 밤까지 놀아요",
+    read:"아사카라 요루마데 아소비마스", opts:["から","まで","に","を"], a:1,
+    why:"「まで」는 끝점 — 밤'까지'.",
+    w:{"から":"から는 시작점이라 'よるから'로 하면 끝을 말할 수 없어요.",
+       "に":"'よるに'는 '밤에'라 범위의 끝이 안 돼요.",
+       "を":"を는 목적어라 범위가 안 돼요."} },
+
+  { id:"p18", cat:"degree", jp:"わたしは おちゃ ___ ココアが すきです。", ko:"저는 차보다 코코아를 좋아해요",
+    read:"와타시와 오챠요리 코코아가 스키데스", opts:["より","まで","から","だけ"], a:0,
+    why:"「より」는 비교 '~보다' — おちゃより ココアが すきです = 차보다 코코아를 좋아해요.",
+    w:{"まで":"まで는 '~까지'라 비교가 안 돼요.",
+       "から":"から는 '~부터'라 비교가 안 돼요.",
+       "だけ":"だけ는 '~만'이라 '차만'이 돼요."} },
+
+  { id:"p19", cat:"degree", jp:"これ ___ で だいじょうぶです。", ko:"이 정도면 괜찮아요",
+    read:"코레쿠라이데 다이죠-부데스", opts:["くらい","より","まで","しか"], a:0,
+    why:"「くらい」는 어림 '~정도' — これくらいで = 이 정도면.",
+    w:{"より":"より는 '~보다' 비교라 어림이 안 돼요.",
+       "まで":"'これまでで'로 하면 '지금까지는'이라는 시점 얘기가 돼요.",
+       "しか":"しか는 뒤에 부정이 와야 해요 — 여기는 だいじょうぶ(긍정)예요."} },
+
+  { id:"p20", cat:"degree", jp:"ケーキ ___ たべます。", ko:"케이크만 먹어요",
+    read:"케-키다케 타베마스", opts:["だけ","しか","は","を"], a:0,
+    why:"「だけ」는 '~만' — 그것 하나, 다른 건 빼고.",
+    w:{"しか":"しか는 뒤에 부정이 와야 해요 — たべません. 여기는 긍정이라 だけ예요.",
+       "は":"は는 '~은/는' 대조라 '만'이 안 돼요.",
+       "を":"を만 쓰면 '케이크를 먹어요'라 '만'이 빠져요."} },
+
+  { id:"p21", cat:"degree", jp:"おちゃ ___ のみません。", ko:"차밖에 안 마셔요",
+    read:"오챠시카 노미마센", opts:["だけ","しか","を","が"], a:1,
+    why:"「しか」는 부정과 짝 — しか + のみません = '~밖에 안 마셔요'.",
+    w:{"だけ":"だけ + 부정은 '차만은 안 마셔요(다른 건 마셔요)'라는 반대 뜻이에요.",
+       "を":"を만 쓰면 '차를 안 마셔요'라 '밖에'가 빠져요.",
+       "が":"'おちゃが のみません'은 어색해요. 부정의 대상은 を·しか 자리예요."} },
+
+  { id:"p22", cat:"talk", jp:"あしたも やすみです ___", ko:"내일도 휴일이에요?",
+    read:"아시타모 야스미데스카", opts:["か","を","が","の"], a:0,
+    why:"문장 끝 「か」가 물음표 — やすみですか = 휴일이에요?",
+    w:{"を":"を는 목적어라 문장 끝에 못 와요.",
+       "が":"が는 주어라 です 뒤에는 안 와요.",
+       "の":"の만으로는 물음이 안 돼요. 물음은 か예요."} },
+
+  { id:"p23", cat:"talk", jp:"おちゃ ___ どうですか。", ko:"차라도 어때요?",
+    read:"오챠데모 도-데스카", opts:["でも","しか","より","から"], a:0,
+    why:"「でも」는 '~라도' — 가볍게 권할 때. おちゃでも どうですか = 차라도 어때요?",
+    w:{"しか":"しか는 부정과 짝이라 どうですか와 안 어울려요.",
+       "より":"より는 비교라 권하는 말이 안 돼요.",
+       "から":"から는 '~부터'라 어색해요."} },
+
+  { id:"p24", cat:"talk", jp:"えいが ___ おんがくが すきです。", ko:"영화라든가 음악을 좋아해요",
+    read:"에이가토카 온가쿠가 스키데스", opts:["とか","だけ","しか","ので"], a:0,
+    why:"「とか」는 '~라든가' — 예를 몇 개 늘어놓을 때 써요.",
+    w:{"だけ":"だけ는 '~만'이라 예를 못 들어요.",
+       "しか":"しか는 뒤에 부정이 와야 해요.",
+       "ので":"ので는 '~해서' 이유라 예시가 안 돼요."} },
+
+  { id:"p25", cat:"talk", jp:"すし ___ にほんの りょうりが すきです。", ko:"초밥 등 일본 요리를 좋아해요",
+    read:"스시나도 니혼노 료-리가 스키데스", opts:["など","しか","から","を"], a:0,
+    why:"「など」는 '~등' — 예를 들고 나머지도 있다는 느낌.",
+    w:{"しか":"しか는 뒤에 부정이 와야 해요.",
+       "から":"から는 '~부터'라 어색해요.",
+       "を":"'すしを にほんの りょうりが すきです'는 안 돼요."} },
+
+  { id:"p26", cat:"talk", jp:"さむい ___ いえに います。", ko:"추워서 집에 있어요",
+    read:"사무이노데 이에니 이마스", opts:["ので","のに","とか","まで"], a:0,
+    why:"「ので」는 이유 '~해서/때문에' — 추워서 집에 있어요.",
+    w:{"のに":"のに는 '~인데도'라 뒤에 반대 내용이 와요.",
+       "とか":"とか는 '~라든가' 예시라 이유가 안 돼요.",
+       "まで":"まで는 '~까지'라 어색해요."} },
+
+  { id:"p27", cat:"talk", jp:"さむい ___ さんぽに いきます。", ko:"추운데도 산책하러 가요",
+    read:"사무이노니 산포니 이키마스", opts:["のに","ので","でも","だけ"], a:0,
+    why:"「のに」는 '~인데도' — 추운데도 산책해요. 앞뒤가 반대될 때 써요.",
+    w:{"ので":"ので는 '~해서' 이유라 뒤가 자연스러운 결과여야 해요.",
+       "でも":"でも는 명사 뒤에 붙어요 — おちゃでも O, さむいでも X.",
+       "だけ":"だけ는 '~만'이라 어색해요."} },
+
+  { id:"p28", cat:"basic", jp:"しゃしん ___ とります。", ko:"사진을 찍어요",
+    read:"샤신오 토리마스", opts:["を","が","に","の"], a:0,
+    why:"찍는 대상은 「を」 — しゃしんを とります = 사진을 찍어요.",
+    w:{"が":"'しゃしんが とります'는 '사진이 찍어요'가 돼요.",
+       "に":"に는 '~에'라 대상이 안 돼요.",
+       "の":"'しゃしんの とります'는 안 돼요."} },
+
+  { id:"p29", cat:"place", jp:"いえ ___ たべます。", ko:"집에서 먹어요",
+    read:"이에데 타베마스", opts:["で","に","を","へ"], a:0,
+    why:"먹는 장소는 「で」 — 집'에서' 먹어요.",
+    w:{"に":"'いえに たべます'는 '집에 먹어요'라 안 돼요. 동작 장소는 で예요.",
+       "を":"を는 목적어라 장소가 안 돼요.",
+       "へ":"へ는 방향이라 장소가 안 돼요."} },
+
+  { id:"p30", cat:"basic", jp:"これは にほん ___ おちゃです。", ko:"이건 일본 차예요",
+    read:"코레와 니혼노 오챠데스", opts:["の","を","に","で"], a:0,
+    why:"「の」는 '~의' — にほんの おちゃ = 일본 차.",
+    w:{"を":"'にほんを おちゃです'는 안 돼요.",
+       "に":"'にほんに おちゃです'도 안 돼요.",
+       "で":"'にほんで おちゃです'는 안 돼요."} },
+
+  { id:"p31", cat:"basic", jp:"わたしは ココア ___ すきです。", ko:"저는 코코아도 좋아해요",
+    read:"와타시와 코코아모 스키데스", opts:["も","を","に","で"], a:0,
+    why:"「も」는 '도' — 코코아'도' 좋아해요.",
+    w:{"を":"'ココアを すきです'는 안 써요. すき 앞은 が·も 자리예요.",
+       "に":"'ココアに すきです'는 안 돼요.",
+       "で":"'ココアで すきです'도 안 돼요."} },
+
+  { id:"p32", cat:"basic", jp:"これは だれ ___ ほんですか。", ko:"이건 누구 책이에요?",
+    read:"코레와 다레노 혼데스카", opts:["の","が","を","に"], a:0,
+    why:"누구의 것인지 물을 때 「だれの」 — 이건 누구 책이에요?",
+    w:{"が":"'だれが ほんですか'는 '누가 책이에요?'라 말이 안 돼요.",
+       "を":"'だれを ほんですか'도 안 돼요.",
+       "に":"'だれに ほんですか'도 안 돼요."} }
+];
+
+/* 참고용 요약표 — 조사 22개 */
+var REF = [
+  ["は","~은/는","わたしは にほんごが すきです","저는 일본어를 좋아해요"],
+  ["が","~이/가","へやに ねこが います","방에 고양이가 있어요"],
+  ["を","~을/를","おちゃを のみます","차를 마셔요"],
+  ["の","~의","わたしの ほん","내 책"],
+  ["も","~도","わたしも にほんごが すきです","저도 일본어를 좋아해요"],
+  ["に","~에","にほんに いきます","일본에 가요"],
+  ["で","~에서 / ~로","でんしゃで いきます","전철로 가요"],
+  ["へ","~(으)로","うみへ いきます","바다로 가요"],
+  ["と","~와/과","ともだちと あそびます","친구와 놀아요"],
+  ["や","~나/~이나","ケーキや キウイが すきです","케이크나 키위를 좋아해요"],
+  ["から","~부터","あさから あそびます","아침부터 놀아요"],
+  ["まで","~까지","よるまで あそびます","밤까지 놀아요"],
+  ["より","~보다","おちゃより ココアが すきです","차보다 코코아를 좋아해요"],
+  ["くらい","~정도","これくらいで だいじょうぶです","이 정도면 괜찮아요"],
+  ["だけ","~만","ケーキだけ たべます","케이크만 먹어요"],
+  ["しか","~밖에","おちゃしか のみません","차밖에 안 마셔요"],
+  ["か","~까?","あしたも やすみですか","내일도 휴일이에요?"],
+  ["でも","~라도","おちゃでも どうですか","차라도 어때요?"],
+  ["とか","~라든가","えいがとか おんがくが すきです","영화라든가 음악을 좋아해요"],
+  ["など","~등","すしなど にほんの りょうりが すきです","초밥 등 일본 요리를 좋아해요"],
+  ["ので","~해서/때문에","さむいので いえに います","추워서 집에 있어요"],
+  ["のに","~인데도","さむいのに さんぽに いきます","추운데도 산책하러 가요"]
+];
+
+/* ---------- 상태 ---------- */
+var S = {
+  cat:"all",
+  shuffle:true,
+  reviewOnly:false,
+  queue:[],
+  pos:0,
+  right:0,
+  wrong:0,
+  answered:false,
+  picked:-1,
+  finished:false,
+  readOn:false,
+  missed:loadMissed()
+};
+
+function loadMissed(){
+  try{
+    var raw = localStorage.getItem("dambi_jp_particles_missed_v1");
+    var arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  }catch(e){ return new Set(); }
+}
+function saveMissed(){
+  try{ localStorage.setItem("dambi_jp_particles_missed_v1", JSON.stringify(Array.from(S.missed))); }catch(e){}
+}
+
+/* ---------- 음성 (index.html과 같은 방식) ---------- */
+var voices = [];
+function loadVoices(){
+  try{ voices = (window.speechSynthesis && speechSynthesis.getVoices()) || []; }catch(e){ voices = []; }
+}
+if("speechSynthesis" in window){
+  loadVoices();
+  try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
+}
+var voiceWarned = false, toastTimer = null;
+function toast(msg){
+  try{
+    var old = document.getElementById("toast");
+    if(old && old.parentNode) old.parentNode.removeChild(old);
+    var d = document.createElement("div");
+    d.id = "toast";
+    d.textContent = msg;
+    document.body.appendChild(d);
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 6000);
+  }catch(e){}
+}
+function speak(text){
+  if(!text || !("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP";
+    u.rate = 0.82;
+    u.pitch = 1;
+    if(!voices.length) loadVoices();
+    var ja = voices.filter(function(v){ return /^ja/i.test(v.lang || ""); });
+    if(ja.length){
+      var pick = ja.filter(function(v){ return /Japan|Google|Kyoko|O-ren|Nanami|Haruka|Ayumi/i.test(v.name||""); });
+      u.voice = (pick[0] || ja[0]);
+    } else if(voices.length && !voiceWarned){
+      voiceWarned = true;
+      toast("폰에 일본어 음성이 없어 발음이 어색하게 들릴 수 있어요. 설정 → 언어 및 입력 → 텍스트 음성 변환에서 일본어를 내려받아 주세요.");
+    }
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function unlockSpeech(){
+  if(!("speechSynthesis" in window)) return;
+  try{
+    var u = new SpeechSynthesisUtterance(" ");
+    u.volume = 0; u.lang = "ja-JP";
+    speechSynthesis.speak(u);
+    speechSynthesis.cancel();
+  }catch(e){}
+}
+document.addEventListener("pointerdown", function once(){
+  unlockSpeech();
+  document.removeEventListener("pointerdown", once);
+}, { once:true });
+
+/* ---------- 도우미 ---------- */
+function el(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function catLabel(id){
+  for(var i=0;i<CATS.length;i++) if(CATS[i].id === id) return CATS[i].label;
+  return "";
+}
+function pool(){
+  return QS.filter(function(q){ return S.cat === "all" || q.cat === S.cat; });
+}
+function cur(){ return S.queue[S.pos]; }
+function shuffleArr(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function fullSentence(q){ return q.jp.replace("___", q.answer || q.opts[q.a]); }
+
+/* ---------- 발음 토글 ---------- */
+function readAllowed(){
+  return S.readOn;
+}
+function syncRead(){
+  document.body.classList.toggle("no-read", !S.readOn);
+  var b = el("btnRead");
+  b.textContent = S.readOn ? "🙈 발음 숨기기" : "👁 발음 보기";
+  b.classList.toggle("on", S.readOn);
+}
+function toggleRead(){
+  S.readOn = !S.readOn;
+  try{ localStorage.setItem("dambi_jp_particles_read", S.readOn ? "1" : "0"); }catch(e){}
+  syncRead();
+}
+function loadRead(){
+  var v = null;
+  try{ v = localStorage.getItem("dambi_jp_particles_read"); }catch(e){}
+  S.readOn = (v === "1");
+}
+
+/* ---------- 라운드 ---------- */
+function startRound(keepStats){
+  var list = pool().slice();
+  if(S.reviewOnly) list = list.filter(function(q){ return S.missed.has(q.id); });
+  if(S.shuffle) shuffleArr(list);
+  S.queue = list;
+  S.pos = 0;
+  S.answered = false;
+  S.picked = -1;
+  S.finished = false;
+  if(!keepStats){ S.right = 0; S.wrong = 0; }
+  render();
+}
+function advance(){
+  S.pos++;
+  S.answered = false;
+  S.picked = -1;
+  if(S.pos >= S.queue.length){ S.finished = true; render(); return; }
+  render();
+}
+function answer(i){
+  if(S.answered) return;
+  var q = cur();
+  if(!q) return;
+  S.answered = true;
+  S.picked = i;
+  if(i === q.a){ S.right++; S.missed.delete(q.id); }
+  else { S.wrong++; S.missed.add(q.id); }
+  saveMissed();
+  render();
+  speak(fullSentence(q));
+}
+
+/* ---------- 화면 ---------- */
+function stats(){
+  el("cCount").textContent = S.right;
+  el("wCount").textContent = S.wrong;
+  var total = S.queue.length;
+  var shown = total ? Math.min(S.pos + (S.finished ? 0 : 1), total) : 0;
+  el("pos").textContent = shown + " / " + total;
+  el("barFill").style.width = total ? (S.finished ? 100 : (S.pos / total) * 100) + "%" : "0%";
+}
+
+function sentenceHTML(q, revealed){
+  var parts = q.jp.split("___");
+  var cls = "blank";
+  if(revealed) cls += " fill";
+  var inner = revealed ? esc(q.opts[q.a]) : "（ ? ）";
+  return '<div class="qsent jp">' + esc(parts[0]) + '<span class="' + cls + '">' + inner + '</span>' +
+         esc(parts.slice(1).join("___")) + '</div>';
+}
+
+function choicesHTML(q){
+  var h = '<div class="choices">';
+  for(var i=0;i<q.opts.length;i++){
+    var cls = "choice";
+    if(S.answered){
+      if(i === q.a) cls += " on-ok";
+      else if(i === S.picked) cls += " on-no";
+      else cls += " dim";
+    }
+    h += '<button class="' + cls + '" type="button" data-pick="' + i + '">' + esc(q.opts[i]) + '</button>';
+  }
+  return h + "</div>";
+}
+
+function feedbackHTML(q){
+  var ok = S.picked === q.a;
+  var h = '<div class="fb ' + (ok ? "ok" : "no") + '">';
+  h += '<p class="head">' + (ok ? "정답이에요! ✅" : "아쉬워요 😢 정답은 「" + esc(q.opts[q.a]) + "」") + '</p>';
+  var why = q.why;
+  if(!ok){
+    var note = q.w && q.w[q.opts[S.picked]];
+    var mean = PMEAN[q.opts[S.picked]] || "";
+    var wrongLine = '「' + esc(q.opts[S.picked]) + '」는 ' + esc(mean) + ' — ';
+    h += '<p class="body">' + wrongLine + esc(note || "이 자리에는 안 맞아요.") + '</p>';
+    h += '<p class="body" style="margin-top:6px">' + esc(why) + '</p>';
+  } else {
+    h += '<p class="body">' + esc(why) + '</p>';
+  }
+  h += '<p class="body" style="margin-top:6px">' + esc(q.opts[q.a]) + '<span class="pmean">' + esc(PMEAN[q.opts[q.a]]) + '</span></p>';
+  h += "</div>";
+  return h;
+}
+
+function render(){
+  stats();
+  var card = el("card");
+  if(S.finished){ card.innerHTML = summaryHTML(); return; }
+  var q = cur();
+  if(!q){ card.innerHTML = emptyHTML(); return; }
+
+  var h = "";
+  h += '<div class="meta"><span class="badge">' + esc(catLabel(q.cat)) + '</span>' +
+       (S.answered ? '<span class="badge g">조사 「' + esc(q.opts[q.a]) + '」</span>' : '') + '</div>';
+  h += '<p class="qline">빈칸에 들어갈 조사를 골라 보세요</p>';
+  h += sentenceHTML(q, S.answered);
+  h += '<p class="ko">' + esc(q.ko) + '</p>';
+  h += '<p class="pron">발음 · ' + esc(q.read) + '</p>';
+  h += choicesHTML(q);
+
+  if(S.answered){
+    h += feedbackHTML(q);
+    h += '<div class="stack">';
+    h += '<button class="btn speak" type="button" data-act="say">🔊 완성 문장 듣기</button>';
+    h += '<button class="btn primary" type="button" data-act="next">' +
+         (S.pos + 1 >= S.queue.length ? "결과 보기 →" : "다음 문제 →") + '</button>';
+    h += '</div>';
+  } else {
+    h += '<div class="stack"><p class="hint">보기를 누르면 바로 채점하고, 왜 그 조사인지 알려 줘요</p></div>';
+  }
+  card.innerHTML = h;
+}
+
+function emptyHTML(){
+  return '<div class="empty">' +
+    '<div class="emoji">🌱</div>' +
+    '<p>' + (S.reviewOnly ? "아직 틀린 문제가 없어요!<br>먼저 문제를 풀어 볼까요?" : "이 카테고리에는 문제가 없어요.") + '</p>' +
+    '<button class="btn primary" type="button" data-act="restart">전체로 시작하기</button>' +
+  '</div>';
+}
+
+function summaryHTML(){
+  var total = S.queue.length;
+  var pct = total ? Math.round((S.right / total) * 100) : 0;
+  var missedQ = S.queue.filter(function(q){ return S.missed.has(q.id); });
+  var h = '<div class="sum">';
+  h += '<div class="emoji">' + (pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : "💪") + '</div>';
+  h += '<h2>' + total + '문제 완주!</h2>';
+  h += '<div class="score">' + pct + '<small>%</small></div>';
+  h += '<p class="caption">정답 ' + S.right + ' · 오답 ' + S.wrong + '</p>';
+  if(missedQ.length){
+    h += '<div class="missed"><h3>다시 볼 조사 ' + missedQ.length + '개</h3><ul>';
+    missedQ.forEach(function(q){
+      h += '<li>' + esc(q.opts[q.a]) + ' <span>' + esc(q.ko) + '</span></li>';
+    });
+    h += '</ul></div>';
+  }
+  h += '<div class="stack">';
+  h += '<button class="btn primary" type="button" data-act="restart">한 번 더 풀기 🔁</button>';
+  if(missedQ.length){
+    h += '<button class="btn ghost" type="button" data-act="reviewNow">틀린 문제만 복습 (' + missedQ.length + '개)</button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- 카테고리 칩 ---------- */
+function drawCats(){
+  var box = el("cats");
+  var h = "";
+  CATS.forEach(function(c){
+    var n = c.id === "all" ? QS.length : QS.filter(function(q){ return q.cat === c.id; }).length;
+    h += '<button class="chip' + (S.cat === c.id ? " on" : "") + '" type="button" data-cat="' + c.id + '">' +
+         esc(c.label) + " " + n + '</button>';
+  });
+  box.innerHTML = h;
+}
+
+/* ---------- 참고표 ---------- */
+function drawRef(){
+  var h = "";
+  REF.forEach(function(r){
+    h += '<tr><td class="p">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td>' +
+         '<td class="e">' + esc(r[2]) + '<span>' + esc(r[3]) + '</span></td></tr>';
+  });
+  el("refRows").innerHTML = h;
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("[data-act],[data-pick],[data-cat]") : null;
+  if(!t) return;
+  if(t.hasAttribute("data-pick")){
+    answer(Number(t.getAttribute("data-pick")));
+    return;
+  }
+  if(t.hasAttribute("data-cat")){
+    S.cat = t.getAttribute("data-cat");
+    drawCats();
+    startRound(false);
+    return;
+  }
+  var act = t.getAttribute("data-act");
+  if(act === "next") advance();
+  else if(act === "say"){ var q = cur(); if(q) speak(fullSentence(q)); }
+  else if(act === "restart"){
+    S.finished = false;
+    if(S.reviewOnly && !pool().some(function(q){ return S.missed.has(q.id); })){
+      S.reviewOnly = false;
+      syncOpts();
+    }
+    startRound(false);
+  }
+  else if(act === "reviewNow"){ S.reviewOnly = true; syncOpts(); startRound(false); }
+});
+
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  if(S.answered && !S.finished){ e.preventDefault(); advance(); }
+});
+
+function syncOpts(){
+  el("optShuffle").classList.toggle("on", S.shuffle);
+  el("optReview").classList.toggle("on", S.reviewOnly);
+}
+
+el("optShuffle").addEventListener("click", function(){ S.shuffle = !S.shuffle; syncOpts(); startRound(false); });
+el("optReview").addEventListener("click", function(){ S.reviewOnly = !S.reviewOnly; syncOpts(); startRound(false); });
+el("optReset").addEventListener("click", function(){
+  if(!S.missed.size){ alert("아직 기록이 없어요!"); return; }
+  if(confirm("틀린 문제 기록을 지울까요?")){
+    S.missed = new Set();
+    saveMissed();
+    if(S.reviewOnly) startRound(false); else render();
+  }
+});
+el("btnRead").addEventListener("click", toggleRead);
+el("refHead").addEventListener("click", function(){
+  var body = el("refBody");
+  var open = body.classList.toggle("on");
+  el("refChev").textContent = open ? "▴" : "▾";
+});
+
+/* ---------- 시작 ---------- */
+loadRead();
+syncRead();
+el("wcount").textContent = "185";
+el("qcount").textContent = QS.length;
+drawCats();
+drawRef();
+syncOpts();
+startRound(false);
+</script>
+</body>
+</html>
