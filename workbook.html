@@ -6057,6 +6057,16 @@ try {
     localStorage.setItem(VER_KEY, String(DATA.version || 1));
   }
 } catch (e) {}
+/* Unit 8·9 문제를 통째로 다시 썼으므로(2026-12-13) 옛 문제 번호에 남은 맞힘 표시가
+   새 문제에 그대로 붙지 않도록 그 두 단원의 문제 기록만 한 번 지운다 (1~7단원 기록·단어 체크는 그대로) */
+var REBUILD_KEY = "dambi_jp_wb_rebuild_u8u9";
+try {
+  if (localStorage.getItem(REBUILD_KEY) !== "1") {
+    Object.keys(ST.q).forEach(function (k) { if (/^u(8|9)q/.test(k)) delete ST.q[k]; });
+    saveST();
+    localStorage.setItem(REBUILD_KEY, "1");
+  }
+} catch (e) {}
 
 /* 한글 발음 보이기 상태 — 기본은 숨김(OFF) */
 var READ_ON = false;
