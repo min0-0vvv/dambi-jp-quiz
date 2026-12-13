@@ -8,3 +8,4 @@ shots/
 .test_*.py
 .verify_*.py
 .build_*.py
+__pycache__/
