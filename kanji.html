@@ -402,7 +402,7 @@ var BLANK_SPECS = [
   { id:"b14", cat:"all", kind:"blank", sent:"___ 十", read:"육십", slot:0, ans:"六", mean:"60",
     why:"十은 '열 십' — 六十은 60, '육십'이에요." },
   { id:"b15", cat:"all", kind:"blank", sent:"___ 歳", read:"만세", slot:0, ans:"万", mean:"만세",
-    why:"歳는 '해 세' — 万歳는 '일만 년', 곧 오래오래 살라는 외침이에요." },
+    why:"歳는 '해 세' — 万歳는 '일만 해', 곧 오래오래 살라는 외침이에요." },
   { id:"b16", cat:"all", kind:"blank", sent:"___ 年", read:"십년", slot:0, ans:"十", mean:"10년",
     why:"年은 '해 년' — 十年은 10년이에요." },
   { id:"b17", cat:"all", kind:"blank", sent:"___ 年", read:"백년", slot:0, ans:"百", mean:"100년",
@@ -420,6 +420,13 @@ function shuffleArr(a){
   for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
   return a;
 }
+/* 받침에 따라 조사를 고른다 (은/는, 을/를, 이/가, 과/와) */
+function jongOf(word){
+  var s = String(word || "");
+  var c = s.charCodeAt(s.length - 1) - 0xAC00;
+  return (c >= 0 && c < 11172) ? (c % 28) : 0;
+}
+function josa(word, withJong, withoutJong){ return jongOf(word) ? withJong : withoutJong; }
 function loadSet(key){
   try{
     var raw = localStorage.getItem(key);
@@ -548,7 +555,9 @@ function makeEngine(cfg){
         var pickK = q.opts[E.picked];
         var wrongRead = s.read.slice(0, s.slot) + K[pickK].eum + s.read.slice(s.slot + 1);
         h += '<p class="head">아쉬워요 😢 정답은 「' + esc(s.ans) + '」</p>';
-        h += '<p class="body">「' + esc(pickK) + '」를 넣으면 <b>' + esc(wrongRead) + '</b>이 되어 <b>(' + esc(s.read) + ')</b>와 소리가 달라져요.</p>';
+        h += '<p class="body">「' + esc(pickK) + '」' + josa(K[pickK].eum, "을", "를") + ' 넣으면 \'' + esc(wrongRead) + '\'' +
+             josa(wrongRead, "이", "가") + ' 되어 <b>(' + esc(s.read) + ')</b>' + josa(s.read, "과", "와") +
+             ' 소리가 달라져요.</p>';
         h += '<p class="body" style="margin-top:6px">' + esc(s.why) + '</p>';
       }
       h += '<p class="body" style="margin-top:6px">' + esc(s.sent.replace("___", s.ans)) +
@@ -561,10 +570,12 @@ function makeEngine(cfg){
         h += '<p class="head">아쉬워요 😢 정답은 「' + esc(q.opts[q.a]) + '」</p>';
         if(s.kind === "jk"){
           var other = BY_MEAN[q.opts[E.picked]];
-          h += '<p class="body">「' + esc(q.opts[E.picked]) + '」은 ' +
-               (other ? esc(other.k) + '이에요.' : '다른 한자예요.') + '</p>';
+          h += '<p class="body">「' + esc(q.opts[E.picked]) + '」' + josa(q.opts[E.picked], "은", "는") + ' ' +
+               (other ? esc(other.k) + josa(other.eum, "이에요.", "예요.") : '다른 한자예요.') + '</p>';
         } else {
-          h += '<p class="body">「' + esc(q.opts[E.picked]) + '」은 \'' + esc(meanText(K[q.opts[E.picked]])) + '\'이에요.</p>';
+          var pk = q.opts[E.picked];
+          h += '<p class="body">「' + esc(pk) + '」' + josa(K[pk].eum, "은", "는") + ' \'' + esc(meanText(K[pk])) + '\'' +
+               josa(meanText(K[pk]), "이에요.</p>", "예요.</p>");
         }
       }
       h += '<p class="body" style="margin-top:6px">' + esc(x.tip) + '</p>';
@@ -618,7 +629,6 @@ function makeEngine(cfg){
       h += '<p class="qline">빈칸에 들어갈 한자를 골라 보세요</p>';
       h += '<div class="bsent jp">' + blankSentenceHTML(s, q) + '</div>';
       h += '<p class="bread">(' + esc(s.read) + ')</p>';
-      if(E.answered) h += '<p class="bmean">뜻 · ' + esc(s.mean) + '</p>';
     } else if(s.kind === "jk"){
       h += '<div class="meta"><span class="badge">한자 → 훈음</span>' +
            (E.answered ? '<span class="badge g">' + esc(meanText(K[s.k])) + '</span>' : '') + '</div>';
